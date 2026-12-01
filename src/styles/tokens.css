@@ -5,18 +5,24 @@
  * Change values here and the whole site re-themes.
  */
 :root {
-	/* ——— Colors ——— */
+	/* ——— Colors ———
+	 * Tuned to the Vlaamsch Broodhuys reference: a flat warm-cream canvas,
+	 * neutral near-black text, cocoa-brown borders/buttons and a tan-gold accent.
+	 */
 	--color-cream: #efe8e5;
-	--color-paper: #f8f3ef;
-	--color-card: #f7f1ec;
-	--color-section: #e9dfd9;
+	--color-paper: #f7f2ee;
+	--color-card: #f4eeea;
+	--color-section: #e7ddd6;
 	--color-ink: #4b392e;
 	--color-ink-deep: #3a2b22;
-	--color-ink-soft: #7d6a5c;
+	--color-text: #545454;
+	--color-heading: #3d3d3d;
+	--color-ink-soft: #6b6660;
 	--color-accent: #a67c52;
 	--color-accent-deep: #8a6a44;
 	--color-gold: #a67c52;
 	--color-gold-soft: #e8d9c8;
+	--color-footer: #503529;
 	--color-line: rgba(75, 57, 46, 0.28);
 	--color-line-strong: #4b392e;
 	--color-success: #4c9a4c;
@@ -32,7 +38,8 @@
 
 	/* ——— Radii ——— */
 	--radius-sm: 0.75rem;
-	--radius-card: 1.6rem;
+	--radius-card: 0.5rem;
+	--radius-cta: 0.5rem;
 	--radius-pill: 999px;
 
 	/* ——— Shadows ——— */

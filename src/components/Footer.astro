@@ -1,27 +1,25 @@
 ---
+import logo from "../assets/logo.svg?url";
 ---
 
 <footer class="site-footer">
 	<div class="container footer-inner">
 		<div class="footer-brand">
-			<svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true">
-				<rect x="2" y="9" width="28" height="15" rx="7.5" fill="#a67c52" />
-				<path d="M10 13l4 4M17 12l4 4" stroke="#f8f3ef" stroke-width="2.2" stroke-linecap="round" fill="none" />
-			</svg>
+			<img class="footer-logo" src={logo} alt="" width="26" height="26" />
 			<span>Golden Crust</span>
 		</div>
-		<nav class="footer-nav" aria-label="Footer">
+		<!-- <nav class="footer-nav" aria-label="Footer">
 			<a href="#breads">Breads</a>
 			<a href="#visit">Visit</a>
 			<a href="/">Home</a>
-		</nav>
+		</nav> -->
 		<p class="footer-note">© 2026 Golden Crust Bakery · Baked fresh daily</p>
 	</div>
 </footer>
 
 <style>
 	.site-footer {
-		background: var(--color-ink);
+		background: var(--color-footer);
 		color: var(--color-paper);
 		border-top: 3px solid var(--color-accent);
 	}
@@ -44,6 +42,13 @@
 		font-size: 1.15rem;
 		letter-spacing: 0.03em;
 		color: var(--color-paper);
+	}
+
+	.footer-logo {
+		display: block;
+		width: 26px;
+		height: 26px;
+		filter: brightness(0) invert(1);
 	}
 
 	.footer-nav {

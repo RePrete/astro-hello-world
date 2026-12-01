@@ -1,19 +1,17 @@
 ---
+import logo from "../assets/logo.svg?url";
 ---
 
 <header class="site-header">
 	<div class="container header-inner">
 		<a class="brand" href="/" aria-label="Golden Crust Bakery — home">
-			<svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true">
-				<rect x="2" y="9" width="28" height="15" rx="7.5" fill="#a67c52" />
-				<path d="M10 13l4 4M17 12l4 4" stroke="#4b392e" stroke-width="2.2" stroke-linecap="round" fill="none" />
-			</svg>
+			<img class="brand-logo" src={logo} alt="" />
 			<span class="brand-name">Golden Crust</span>
 		</a>
-		<nav class="site-nav" aria-label="Main">
+		<!-- <nav class="site-nav" aria-label="Main">
 			<a href="#breads">Breads</a>
 			<a href="#visit">Visit</a>
-		</nav>
+		</nav> -->
 		<button class="cart-btn" id="cart-open" aria-label="Open basket">
 			<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
 				<path d="M6 8h12l-1.2 12.2a2 2 0 0 1-2 1.8H9.2a2 2 0 0 1-2-1.8L6 8Z" />
@@ -46,6 +44,12 @@
 		align-items: center;
 		gap: 0.55rem;
 		text-decoration: none;
+	}
+
+	.brand-logo {
+		display: block;
+		width: 40px;
+		height: 40px;
 	}
 
 	.brand-name {

@@ -26,7 +26,6 @@ import { breads } from "../data/breads";
             </div>
             <div class="hero-overlay"></div>
             <div class="container hero-content">
-                <span class="eyebrow">Artisan bakery · Est. 2012</span>
                 <h1>
                     Fresh bread,
                     <br />
@@ -41,47 +40,23 @@ import { breads } from "../data/breads";
                     <a class="btn" href="#breads">
                         See our breads <span class="btn-arrow">→</span>
                     </a>
-                    <a class="link-arrow" href="#visit">
+                    <!-- <a class="link-arrow" href="#visit">
                         Find us <span class="btn-arrow">→</span>
-                    </a>
+                    </a> -->
                 </div>
-                <ul class="hero-meta">
-                    <li>
-                        <strong>4</strong> house breads
-                    </li>
-                    <li>
-                        <strong>6:00</strong> first bake
-                    </li>
-                    <li>
-                        <strong>48h</strong> slow ferment
-                    </li>
-                </ul>
+                <p class="hero-detail">12 Flour Street · Open today 7:00–18:00</p>
             </div>
         </section>
-
-        <!-- Ticker -->
-        <div class="ticker" aria-hidden="true">
-            <div class="ticker-track">
-                <span>
-                    Sourdough &middot; Baguette &middot; Whole Wheat &middot;
-                    Seeded Rye &middot;&nbsp;
-                </span>
-                <span>
-                    Sourdough &middot; Baguette &middot; Whole Wheat &middot;
-                    Seeded Rye &middot;&nbsp;
-                </span>
-            </div>
-        </div>
 
         <!-- Breads -->
         <section id="breads" class="breads">
             <div class="container">
                 <div class="section-head">
-                    <span class="eyebrow">The menu</span>
-                    <h2>Four loaves, four moods</h2>
+                    <h2>Baked this morning</h2>
                     <p>
-                        Every loaf is mixed by hand, proofed slowly, and baked
-                        in a wood-fired oven.
+                        Mixed by hand the night before, proved overnight, then
+                        into the wood oven at 6:00. Four loaves — that's the
+                        whole menu.
                     </p>
                 </div>
                 <div class="bread-grid">
@@ -157,10 +132,10 @@ import { breads } from "../data/breads";
         inset: 0;
         background: linear-gradient(
             100deg,
-            rgba(26, 18, 13, 0.86) 0%,
-            rgba(26, 18, 13, 0.62) 42%,
-            rgba(26, 18, 13, 0.28) 68%,
-            rgba(26, 18, 13, 0.08) 100%
+            rgba(58, 43, 34, 0.86) 0%,
+            rgba(58, 43, 34, 0.62) 42%,
+            rgba(58, 43, 34, 0.28) 68%,
+            rgba(58, 43, 34, 0.08) 100%
         );
     }
 
@@ -170,15 +145,10 @@ import { breads } from "../data/breads";
         padding: 4.5rem 0 3.5rem;
     }
 
-    .hero-content .eyebrow,
     .hero-content h1,
     .hero-lede,
-    .hero-meta {
-        text-shadow: 0 1px 14px rgba(26, 18, 13, 0.5);
-    }
-
-    .hero-content .eyebrow {
-        color: var(--color-gold-soft);
+    .hero-detail {
+        text-shadow: 0 1px 14px rgba(58, 43, 34, 0.5);
     }
 
     .hero-content h1 {
@@ -234,65 +204,11 @@ import { breads } from "../data/breads";
         border-color: var(--color-paper);
     }
 
-    .hero-meta {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 1.6rem;
-        list-style: none;
-        padding: 0;
-        margin: 2.2rem 0 0;
+    .hero-detail {
+        margin-top: 2.2rem;
         font-size: 0.9rem;
+        letter-spacing: 0.04em;
         color: rgba(248, 243, 239, 0.75);
-    }
-
-    .hero-meta li {
-        display: flex;
-        flex-direction: column;
-    }
-
-    .hero-meta strong {
-        font-family: var(--font-sans);
-        font-size: 1.35rem;
-        font-weight: 700;
-        color: var(--color-paper);
-        line-height: 1.2;
-    }
-
-    .ticker {
-        display: flex;
-        align-items: center;
-        background: var(--color-ink);
-        color: var(--color-gold-soft);
-        overflow: hidden;
-        padding: 1rem 0;
-        border-block: 2px solid var(--color-accent);
-    }
-
-    .ticker-track {
-        display: flex;
-        align-items: center;
-        flex-shrink: 0;
-        width: max-content;
-        animation: ticker 26s linear infinite;
-    }
-
-    .ticker-track span {
-        font-family: var(--font-sans);
-        font-size: 0.85rem;
-        line-height: 1;
-        letter-spacing: 0.22em;
-        text-transform: uppercase;
-        white-space: nowrap;
-        padding-right: 1.5rem;
-    }
-
-    @keyframes ticker {
-        from {
-            transform: translateX(0);
-        }
-        to {
-            transform: translateX(-50%);
-        }
     }
 
     .breads {
@@ -301,8 +217,8 @@ import { breads } from "../data/breads";
 
     .bread-grid {
         display: grid;
-        grid-template-columns: repeat(4, 1fr);
-        gap: 1.25rem;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1.5rem;
     }
 
     .visit {
@@ -390,10 +306,6 @@ import { breads } from "../data/breads";
         .hero-actions {
             flex-direction: column;
             align-items: flex-start;
-            gap: 1.2rem;
-        }
-
-        .hero-meta {
             gap: 1.2rem;
         }
 
