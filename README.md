@@ -31,8 +31,8 @@ components:
 | :--------------------- | :---------------------------------------------------- |
 | Colors                 | `--color-cream`, `--color-ink`, `--color-accent`, `--color-gold-soft` |
 | Typography             | `--font-sans`, `--text-hero`, `--text-xl` |
-| Radii                  | `--radius-sm`, `--radius-card`, `--radius-pill`       |
-| Shadows                | `--shadow-card`, `--shadow-chip`                      |
+| Radii                  | `--radius-card`, `--radius-pill`                      |
+| Shadows                | `--shadow-drawer`                                     |
 | Layout                 | `--container-max`                                     |
 
 ## The menu & cart
@@ -52,7 +52,8 @@ components:
 ```text
 /
 ├── public/
-│   └── favicon.svg
+│   ├── favicon.svg
+│   └── favicon.png
 ├── src
 │   ├── assets/
 │   │   └── hero-bakery.jpeg          # hero photo (astro:assets)

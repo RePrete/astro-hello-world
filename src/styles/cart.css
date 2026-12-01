@@ -144,7 +144,7 @@
 		justify-content: center;
 		width: 58px;
 		height: 58px;
-		border-radius: var(--radius-sm);
+		border-radius: var(--radius-card);
 		background: linear-gradient(180deg, #efe2d3, #e6d5c2);
 	}
 
