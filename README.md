@@ -1,46 +1,76 @@
-# Astro Starter Kit: Basics
+# Golden Crust — Artisan Bakery
 
-```sh
-npm create astro@latest -- --template basics
-```
+A single landing page for a bakery selling four hand-mixed breads (sourdough,
+baguette, whole wheat and seeded rye), built with [Astro](https://astro.build).
+Includes a working basket (localStorage cart) with quantity controls and free-delivery progress.
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+## Commands
 
-## 🚀 Project Structure
+| Command           | Action                                              |
+| :---------------- | :-------------------------------------------------- |
+| `npm install`     | Install dependencies                                |
+| `npm run dev`     | Start the dev server at `localhost:4321`            |
+| `npm run build`   | Build the production site to `./dist/`              |
+| `npm run preview` | Preview the production build locally                |
 
-Inside of your Astro project, you'll see the following folders and files:
+## Design system
+
+The whole site is driven by a small design system — no inline hex values in
+components:
+
+- **`src/styles/tokens.css`** — the single source of truth. Colors, fonts, text
+  scale, radii, shadows and the container width as CSS custom properties.
+  Re-theme the entire page by editing this file (and nothing else).
+- **`src/styles/base.css`** — global reset plus shared classes: `.container`,
+  `.eyebrow`, `.btn` / `.btn--solid` / `.btn--sm` / `.link-arrow`,
+  `.section-head`, focus rings and reduced-motion handling.
+- **`src/styles/cart.css`** — styles for the slide-in basket drawer.
+- **Components** (`src/components/`) — presentational, token-only styles.
+
+| Token group            | Examples                                              |
+| :--------------------- | :---------------------------------------------------- |
+| Colors                 | `--color-cream`, `--color-ink`, `--color-accent`, `--color-gold-soft` |
+| Typography             | `--font-sans`, `--text-hero`, `--text-xl` |
+| Radii                  | `--radius-sm`, `--radius-card`, `--radius-pill`       |
+| Shadows                | `--shadow-card`, `--shadow-chip`                      |
+| Layout                 | `--container-max`                                     |
+
+## The menu & cart
+
+- **`src/data/breads.ts`** — the single source of truth for the breads: id,
+  name, tagline, description, price (EUR), SVG variant and cart swatch color.
+  Change the menu here and both the cards and the cart stay in sync.
+  Prices are formatted in EUR via `formatPrice()`.
+- **Basket** — `src/components/CartDrawer.astro` renders a slide-in drawer
+  (`#cart-drawer`) wired to the "Add to basket" buttons and the header cart
+  button. It persists to `localStorage` (key `golden-crust:cart`), supports
+  add / increase / decrease / remove, shows a subtotal and a free-delivery
+  progress bar (€15 threshold). Checkout is intentionally not wired up.
+
+## Project structure
 
 ```text
 /
 ├── public/
 │   └── favicon.svg
 ├── src
-│   ├── assets
-│   │   └── astro.svg
-│   ├── components
-│   │   └── Welcome.astro
-│   ├── layouts
-│   │   └── Layout.astro
-│   └── pages
-│       └── index.astro
+│   ├── assets/
+│   │   └── hero-bakery.jpeg          # hero photo (astro:assets)
+│   ├── data/
+│   │   └── breads.ts                 # menu data (EUR prices)
+│   ├── styles/
+│   │   ├── tokens.css                # design tokens (single source of truth)
+│   │   ├── base.css                  # reset + shared classes
+│   │   └── cart.css                  # basket drawer styles
+│   ├── components/
+│   │   ├── BreadCard.astro           # bread menu card (Add to basket)
+│   │   ├── BreadIllustration.astro   # SVG art for each loaf
+│   │   ├── CartDrawer.astro          # slide-in basket (JS, localStorage)
+│   │   ├── Footer.astro
+│   │   └── Header.astro              # sticky nav + cart button
+│   ├── layouts/
+│   │   └── Layout.astro              # HTML shell + design-system imports
+│   └── pages/
+│       └── index.astro               # the landing page
 └── package.json
 ```
-
-To learn more about the folder structure of an Astro project, refer to [our guide on project structure](https://docs.astro.build/en/basics/project-structure/).
-
-## 🧞 Commands
-
-All commands are run from the root of the project, from a terminal:
-
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).

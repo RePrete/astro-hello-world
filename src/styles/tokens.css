@@ -1,0 +1,45 @@
+/**
+ * Design tokens — the single source of truth for the site look.
+ * Colours, type and shapes follow the reference design system:
+ * warm cream canvas, dark cocoa brown, tan gold accent, single sans type.
+ * Change values here and the whole site re-themes.
+ */
+:root {
+	/* ——— Colors ——— */
+	--color-cream: #efe8e5;
+	--color-paper: #f8f3ef;
+	--color-card: #f7f1ec;
+	--color-section: #e9dfd9;
+	--color-ink: #4b392e;
+	--color-ink-deep: #3a2b22;
+	--color-ink-soft: #7d6a5c;
+	--color-accent: #a67c52;
+	--color-accent-deep: #8a6a44;
+	--color-gold: #a67c52;
+	--color-gold-soft: #e8d9c8;
+	--color-line: rgba(75, 57, 46, 0.28);
+	--color-line-strong: #4b392e;
+	--color-success: #4c9a4c;
+
+	/* ——— Typography ——— */
+	--font-sans: 'Manrope', ui-sans-serif, system-ui, sans-serif;
+	--text-sm: 0.875rem;
+	--text-base: 1rem;
+	--text-lg: 1.15rem;
+	--text-xl: 1.45rem;
+	--text-2xl: 2.6rem;
+	--text-hero: clamp(2.5rem, 5.5vw, 3.9rem);
+
+	/* ——— Radii ——— */
+	--radius-sm: 0.75rem;
+	--radius-card: 1.6rem;
+	--radius-pill: 999px;
+
+	/* ——— Shadows ——— */
+	--shadow-card: 0 24px 44px -28px rgba(58, 43, 34, 0.45);
+	--shadow-chip: 0 16px 28px -18px rgba(58, 43, 34, 0.5);
+	--shadow-drawer: -28px 0 64px rgba(30, 20, 12, 0.35);
+
+	/* ——— Layout ——— */
+	--container-max: 1120px;
+}

@@ -1,0 +1,79 @@
+---
+---
+
+<footer class="site-footer">
+	<div class="container footer-inner">
+		<div class="footer-brand">
+			<svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true">
+				<rect x="2" y="9" width="28" height="15" rx="7.5" fill="#a67c52" />
+				<path d="M10 13l4 4M17 12l4 4" stroke="#f8f3ef" stroke-width="2.2" stroke-linecap="round" fill="none" />
+			</svg>
+			<span>Golden Crust</span>
+		</div>
+		<nav class="footer-nav" aria-label="Footer">
+			<a href="#breads">Breads</a>
+			<a href="#visit">Visit</a>
+			<a href="/">Home</a>
+		</nav>
+		<p class="footer-note">© 2026 Golden Crust Bakery · Baked fresh daily</p>
+	</div>
+</footer>
+
+<style>
+	.site-footer {
+		background: var(--color-ink);
+		color: var(--color-paper);
+		border-top: 3px solid var(--color-accent);
+	}
+
+	.footer-inner {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		flex-wrap: wrap;
+		gap: 1.2rem 2rem;
+		padding-block: 1.9rem;
+	}
+
+	.footer-brand {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.55rem;
+		font-family: var(--font-sans);
+		font-weight: 700;
+		font-size: 1.15rem;
+		letter-spacing: 0.03em;
+		color: var(--color-paper);
+	}
+
+	.footer-nav {
+		display: flex;
+		gap: 1.5rem;
+	}
+
+	.footer-nav a {
+		text-decoration: none;
+		font-size: 0.82rem;
+		font-weight: 600;
+		letter-spacing: 0.14em;
+		text-transform: uppercase;
+		color: rgba(248, 243, 239, 0.75);
+		transition: color 0.18s ease;
+	}
+
+	.footer-nav a:hover {
+		color: var(--color-gold-soft);
+	}
+
+	.footer-note {
+		font-size: 0.82rem;
+		color: rgba(248, 243, 239, 0.6);
+	}
+
+	@media (max-width: 640px) {
+		.footer-inner {
+			flex-direction: column;
+			text-align: center;
+		}
+	}
+</style>

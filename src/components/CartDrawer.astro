@@ -1,0 +1,230 @@
+---
+---
+
+<div class="cart-backdrop" id="cart-backdrop" aria-hidden="true"></div>
+
+<aside class="cart-drawer" id="cart-drawer" role="dialog" aria-modal="true" aria-labelledby="cart-title" aria-hidden="true">
+	<div class="cart-head">
+		<h2 id="cart-title">Your basket <span class="cart-title-count" id="cart-title-count"></span></h2>
+		<button type="button" class="cart-close" id="cart-close" aria-label="Close basket">
+			<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+				<path d="M6 6l12 12M18 6L6 18" />
+			</svg>
+		</button>
+	</div>
+
+	<div class="cart-body">
+		<div class="cart-empty" id="cart-empty">
+			<svg viewBox="0 0 48 32" width="72" height="48" aria-hidden="true">
+				<rect x="3" y="9" width="42" height="19" rx="9.5" fill="#a67c52" />
+				<path d="M13 13l4.5 6M23 12l4.5 6M33 13l4.5 6" stroke="#4b392e" stroke-width="2.4" stroke-linecap="round" />
+			</svg>
+			<p class="cart-empty-title">Your basket is empty</p>
+			<p class="cart-empty-text">Fresh loaves, one click away.</p>
+			<a href="#breads" class="btn btn--solid btn--sm" id="cart-browse">Browse the breads</a>
+		</div>
+		<ul class="cart-items" id="cart-items" hidden></ul>
+	</div>
+
+	<div class="cart-foot" id="cart-foot" hidden>
+		<div class="cart-progress">
+			<p class="cart-progress-msg" id="cart-progress-msg"></p>
+			<div class="progress-track" role="progressbar" aria-label="Progress to free delivery" aria-valuemin="0" aria-valuemax="15" aria-valuenow="0" id="cart-progress-bar">
+				<div class="progress-fill" id="cart-progress-fill"></div>
+			</div>
+		</div>
+		<div class="cart-subtotal">
+			<span>Subtotal</span>
+			<strong id="cart-subtotal">€0.00</strong>
+		</div>
+		<button type="button" class="btn btn--solid cart-checkout" id="cart-checkout">Checkout</button>
+		<p class="cart-note" id="cart-note" hidden>Thanks — checkout isn't wired up in this demo yet.</p>
+	</div>
+</aside>
+
+<div class="cart-toast" id="cart-toast" role="status" aria-live="polite"></div>
+
+<script>
+	import { breads, formatPrice } from '../data/breads';
+
+	const CART_KEY = 'golden-crust:cart';
+	const FREE_DELIVERY = 15;
+
+	const drawer = document.getElementById('cart-drawer') as HTMLElement;
+	const backdrop = document.getElementById('cart-backdrop') as HTMLElement;
+	const openBtn = document.getElementById('cart-open') as HTMLButtonElement;
+	const closeBtn = document.getElementById('cart-close') as HTMLButtonElement;
+	const countEl = document.getElementById('cart-count') as HTMLElement;
+	const titleCountEl = document.getElementById('cart-title-count') as HTMLElement;
+	const itemsEl = document.getElementById('cart-items') as HTMLUListElement;
+	const emptyEl = document.getElementById('cart-empty') as HTMLElement;
+	const footEl = document.getElementById('cart-foot') as HTMLElement;
+	const subtotalEl = document.getElementById('cart-subtotal') as HTMLElement;
+	const progressMsgEl = document.getElementById('cart-progress-msg') as HTMLElement;
+	const progressFillEl = document.getElementById('cart-progress-fill') as HTMLElement;
+	const progressBarEl = document.getElementById('cart-progress-bar') as HTMLElement;
+	const checkoutBtn = document.getElementById('cart-checkout') as HTMLButtonElement;
+	const noteEl = document.getElementById('cart-note') as HTMLElement;
+	const toastEl = document.getElementById('cart-toast') as HTMLElement;
+	const browseBtn = document.getElementById('cart-browse') as HTMLAnchorElement;
+
+	const byId = Object.fromEntries(breads.map((b) => [b.id, b]));
+	let lastFocus: Element | null = null;
+	let toastTimer: number | undefined;
+
+	function readCart(): Array<{ id: string; qty: number }> {
+		try {
+			const raw = JSON.parse(localStorage.getItem(CART_KEY) ?? '[]');
+			if (!Array.isArray(raw)) return [];
+			return raw
+				.filter((i) => i && typeof i.id === 'string' && byId[i.id] && i.qty > 0)
+				.map((i) => ({ id: i.id as string, qty: Math.floor(Number(i.qty)) }));
+		} catch {
+			return [];
+		}
+	}
+
+	function writeCart(items: Array<{ id: string; qty: number }>) {
+		localStorage.setItem(CART_KEY, JSON.stringify(items));
+	}
+
+	const loafIcon = (color: string) => `
+		<svg viewBox="0 0 48 32" width="44" height="30" aria-hidden="true">
+			<rect x="3" y="9" width="42" height="19" rx="9.5" fill="${color}"/>
+			<path d="M13 13l4.5 6M23 12l4.5 6M33 13l4.5 6" stroke="#4b392e" stroke-width="2.4" stroke-linecap="round"/>
+		</svg>`;
+
+	function render() {
+		const items = readCart();
+		const count = items.reduce((n, i) => n + i.qty, 0);
+		const subtotal = items.reduce((n, i) => n + byId[i.id].price * i.qty, 0);
+
+		countEl.textContent = String(count);
+		countEl.hidden = count === 0;
+		titleCountEl.textContent = count > 0 ? `(${count})` : '';
+
+		const isEmpty = items.length === 0;
+		itemsEl.hidden = isEmpty;
+		emptyEl.hidden = !isEmpty;
+		footEl.hidden = isEmpty;
+
+		if (isEmpty) return;
+
+		itemsEl.innerHTML = items
+			.map(({ id, qty }) => {
+				const b = byId[id];
+				const line = b.price * qty;
+				return `
+					<li class="cart-item">
+						<div class="cart-item-art" aria-hidden="true">${loafIcon(b.art)}</div>
+						<div class="cart-item-info">
+							<p class="cart-item-name">${b.name}</p>
+							<p class="cart-item-price">${formatPrice(b.price)} each</p>
+							<div class="cart-qty" role="group" aria-label="Quantity for ${b.name}">
+								<button type="button" data-qty="dec" data-id="${b.id}" aria-label="Decrease quantity of ${b.name}">−</button>
+								<span class="cart-qty-value" data-qty-value="${b.id}">${qty}</span>
+								<button type="button" data-qty="inc" data-id="${b.id}" aria-label="Increase quantity of ${b.name}">+</button>
+							</div>
+						</div>
+						<div class="cart-item-right">
+							<p class="cart-item-total">${formatPrice(line)}</p>
+							<button type="button" class="cart-remove" data-remove="${b.id}" aria-label="Remove ${b.name}">×</button>
+						</div>
+					</li>`;
+			})
+			.join('');
+
+		subtotalEl.textContent = formatPrice(subtotal);
+		const remaining = FREE_DELIVERY - subtotal;
+		if (remaining > 0) {
+			progressMsgEl.textContent = `Add ${formatPrice(remaining)} more for free delivery`;
+			progressFillEl.style.width = `${Math.min(100, (subtotal / FREE_DELIVERY) * 100)}%`;
+			progressBarEl.setAttribute('aria-valuenow', String(Math.round(subtotal)));
+		} else {
+			progressMsgEl.textContent = 'Free delivery unlocked';
+			progressFillEl.style.width = '100%';
+			progressBarEl.setAttribute('aria-valuenow', '15');
+		}
+	}
+
+	function addItem(id: string) {
+		const items = readCart();
+		const found = items.find((i) => i.id === id);
+		if (found) found.qty += 1;
+		else items.push({ id, qty: 1 });
+		writeCart(items);
+		render();
+		const b = byId[id];
+		if (b) showToast(`${b.name} added to basket`);
+	}
+
+	function changeQty(id: string, delta: number) {
+		const items = readCart();
+		const found = items.find((i) => i.id === id);
+		if (!found) return;
+		found.qty += delta;
+		writeCart(found.qty > 0 ? items : items.filter((i) => i.id !== id));
+		render();
+	}
+
+	function removeItem(id: string) {
+		writeCart(readCart().filter((i) => i.id !== id));
+		render();
+	}
+
+	function showToast(message: string) {
+		toastEl.textContent = message;
+		toastEl.classList.add('show');
+		window.clearTimeout(toastTimer);
+		toastTimer = window.setTimeout(() => toastEl.classList.remove('show'), 1800);
+	}
+
+	function openCart() {
+		lastFocus = document.activeElement;
+		drawer.classList.add('open');
+		drawer.setAttribute('aria-hidden', 'false');
+		backdrop.classList.add('show');
+		document.body.classList.add('no-scroll');
+		closeBtn.focus();
+	}
+
+	function closeCart() {
+		drawer.classList.remove('open');
+		drawer.setAttribute('aria-hidden', 'true');
+		backdrop.classList.remove('show');
+		document.body.classList.remove('no-scroll');
+		(lastFocus as HTMLElement | null)?.focus?.();
+	}
+
+	document.addEventListener('click', (e) => {
+		const target = e.target as HTMLElement;
+		const addBtn = target.closest('[data-add-to-cart]');
+		if (addBtn) {
+			addItem(addBtn.getAttribute('data-add-to-cart') as string);
+			return;
+		}
+		const qtyBtn = target.closest('[data-qty]');
+		if (qtyBtn) {
+			changeQty(qtyBtn.getAttribute('data-id') as string, qtyBtn.getAttribute('data-qty') === 'inc' ? 1 : -1);
+			return;
+		}
+		const removeBtn = target.closest('[data-remove]');
+		if (removeBtn) {
+			removeItem(removeBtn.getAttribute('data-remove') as string);
+		}
+	});
+
+	openBtn?.addEventListener('click', openCart);
+	closeBtn?.addEventListener('click', closeCart);
+	backdrop?.addEventListener('click', closeCart);
+	browseBtn?.addEventListener('click', closeCart);
+	checkoutBtn?.addEventListener('click', () => {
+		noteEl.hidden = false;
+	});
+
+	document.addEventListener('keydown', (e) => {
+		if (e.key === 'Escape' && drawer.classList.contains('open')) closeCart();
+	});
+
+	render();
+</script>

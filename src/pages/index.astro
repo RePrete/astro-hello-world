@@ -1,11 +1,402 @@
 ---
-import Welcome from '../components/Welcome.astro';
-import Layout from '../layouts/Layout.astro';
-
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+import Layout from "../layouts/Layout.astro";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import BreadCard from "../components/BreadCard.astro";
+import { Image } from "astro:assets";
+import heroImage from "../assets/hero-bakery.jpeg";
+import { breads } from "../data/breads";
 ---
 
 <Layout>
-	<Welcome />
+    <Header />
+
+    <main>
+        <!-- Hero -->
+        <section class="hero">
+            <div class="hero-media">
+                <Image
+                    src={heroImage}
+                    alt="Basket of freshly baked loaves on a rustic wooden table in a dark bakery"
+                    widths={[640, 1024, 1200]}
+                    sizes="100vw"
+                    loading="eager"
+                    fetchpriority="high"
+                />
+            </div>
+            <div class="hero-overlay"></div>
+            <div class="container hero-content">
+                <span class="eyebrow">Artisan bakery · Est. 2012</span>
+                <h1>
+                    Fresh bread,<br /><em>baked&nbsp;slowly</em>,<br />every
+                    morning.
+                </h1>
+                <p class="hero-lede">
+                    Four hand-mixed loaves, stone-milled flour and a wood-fired
+                    oven — baked fresh while you sleep.
+                </p>
+                <div class="hero-actions">
+                    <a class="btn" href="#breads">
+                        See our breads <span class="btn-arrow">→</span>
+                    </a>
+                    <a class="link-arrow" href="#visit">
+                        Find us <span class="btn-arrow">→</span>
+                    </a>
+                </div>
+                <ul class="hero-meta">
+                    <li>
+                        <strong>4</strong> house breads
+                    </li>
+                    <li>
+                        <strong>6:00</strong> first bake
+                    </li>
+                    <li>
+                        <strong>48h</strong> slow ferment
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Ticker -->
+        <div class="ticker" aria-hidden="true">
+            <div class="ticker-track">
+                <span>Sourdough &middot; Baguette &middot; Whole Wheat &middot; Seeded Rye &middot;&nbsp;</span>
+                <span>Sourdough &middot; Baguette &middot; Whole Wheat &middot; Seeded Rye &middot;&nbsp;</span>
+            </div>
+        </div>
+
+        <!-- Breads -->
+        <section id="breads" class="breads">
+            <div class="container">
+                <div class="section-head">
+                    <span class="eyebrow">The menu</span>
+                    <h2>Four loaves, four moods</h2>
+                    <p>
+                        Every loaf is mixed by hand, proofed slowly, and baked
+                        in a wood-fired oven.
+                    </p>
+                </div>
+                <div class="bread-grid">
+                    {breads.map((bread) => (
+                        <BreadCard {...bread} />
+                    ))}
+                </div>
+            </div>
+        </section>
+
+        <!-- Visit -->
+        <section id="visit" class="visit">
+            <div class="container visit-grid">
+                <div class="visit-copy">
+                    <span class="eyebrow">Visit</span>
+                    <h2>Come get your hands floury.</h2>
+                    <p>
+                        Stop in for a warm loaf, grab a coffee next door, and
+                        watch the baker send the morning's first batch into the
+                        oven.
+                    </p>
+                    <a class="btn" href="#breads">
+                        Browse the breads <span class="btn-arrow">→</span>
+                    </a>
+                </div>
+                <dl class="visit-details">
+                    <div class="visit-row">
+                        <dt>Address</dt>
+                        <dd>12 Flour Street, Old Mill District</dd>
+                    </div>
+                    <div class="visit-row">
+                        <dt>Hours</dt>
+                        <dd>
+                            Mon–Fri 7:00–18:00 · Sat 8:00–17:00 · Sun 8:00–16:00
+                        </dd>
+                    </div>
+                    <div class="visit-row">
+                        <dt>Contact</dt>
+                        <dd>hello@goldencrust.example · (555) 012-3456</dd>
+                    </div>
+                </dl>
+            </div>
+        </section>
+    </main>
+
+    <Footer />
 </Layout>
+
+<style>
+    .hero {
+        position: relative;
+        overflow: hidden;
+        min-height: 82vh;
+        display: flex;
+        align-items: center;
+        background: var(--color-ink-deep);
+    }
+
+    .hero-media {
+        position: absolute;
+        inset: 0;
+    }
+
+    .hero-media img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: 50% 38%;
+    }
+
+    .hero-overlay {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+            100deg,
+            rgba(26, 18, 13, 0.86) 0%,
+            rgba(26, 18, 13, 0.62) 42%,
+            rgba(26, 18, 13, 0.28) 68%,
+            rgba(26, 18, 13, 0.08) 100%
+        );
+    }
+
+    .hero-content {
+        position: relative;
+        z-index: 1;
+        padding: 4.5rem 0 3.5rem;
+    }
+
+    .hero-content .eyebrow,
+    .hero-content h1,
+    .hero-lede,
+    .hero-meta {
+        text-shadow: 0 1px 14px rgba(26, 18, 13, 0.5);
+    }
+
+    .hero-content .eyebrow {
+        color: var(--color-gold-soft);
+    }
+
+    .hero-content h1 {
+        max-width: 33rem;
+        font-size: clamp(2.6rem, 5.5vw, 4rem);
+        font-weight: 700;
+        line-height: 1.08;
+        letter-spacing: -0.015em;
+        color: var(--color-paper);
+        margin: 1.1rem 0 1.3rem;
+    }
+
+    .hero-content h1 em {
+        font-style: normal;
+        font-weight: 800;
+        color: var(--color-gold-soft);
+    }
+
+    .hero-lede {
+        font-size: 1.12rem;
+        line-height: 1.6;
+        color: rgba(248, 243, 239, 0.85);
+        max-width: 30rem;
+    }
+
+    .hero-actions {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 1rem 1.6rem;
+        margin-top: 1.8rem;
+    }
+
+    .hero .btn {
+        background: var(--color-paper);
+        border-color: var(--color-paper);
+        color: var(--color-ink-deep);
+    }
+
+    .hero .btn:hover {
+        background: var(--color-accent);
+        border-color: var(--color-accent);
+        color: var(--color-paper);
+    }
+
+    .hero .link-arrow {
+        color: var(--color-gold-soft);
+        border-color: var(--color-accent);
+    }
+
+    .hero .link-arrow:hover {
+        color: var(--color-paper);
+        border-color: var(--color-paper);
+    }
+
+    .hero-meta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1.6rem;
+        list-style: none;
+        padding: 0;
+        margin: 2.2rem 0 0;
+        font-size: 0.9rem;
+        color: rgba(248, 243, 239, 0.75);
+    }
+
+    .hero-meta li {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .hero-meta strong {
+        font-family: var(--font-sans);
+        font-size: 1.35rem;
+        font-weight: 700;
+        color: var(--color-paper);
+        line-height: 1.2;
+    }
+
+    .ticker {
+        display: flex;
+        align-items: center;
+        background: var(--color-ink);
+        color: var(--color-gold-soft);
+        overflow: hidden;
+        padding: 1rem 0;
+        border-block: 2px solid var(--color-accent);
+    }
+
+    .ticker-track {
+        display: flex;
+        align-items: center;
+        flex-shrink: 0;
+        width: max-content;
+        animation: ticker 26s linear infinite;
+    }
+
+    .ticker-track span {
+        font-family: var(--font-sans);
+        font-size: 0.85rem;
+        line-height: 1;
+        letter-spacing: 0.22em;
+        text-transform: uppercase;
+        white-space: nowrap;
+        padding-right: 1.5rem;
+    }
+
+    @keyframes ticker {
+        from {
+            transform: translateX(0);
+        }
+        to {
+            transform: translateX(-50%);
+        }
+    }
+
+    .breads {
+        padding: clamp(3.5rem, 7vw, 5.5rem) 0;
+    }
+
+    .bread-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 1.25rem;
+    }
+
+    .visit {
+        background: var(--color-section);
+        border-block: 1.5px solid var(--color-ink);
+        padding: clamp(3.5rem, 7vw, 5rem) 0;
+    }
+
+    .visit-grid {
+        display: grid;
+        grid-template-columns: 1.1fr 0.9fr;
+        gap: clamp(2rem, 5vw, 4rem);
+        align-items: center;
+    }
+
+    .visit-copy h2 {
+        font-size: clamp(1.9rem, 4vw, 2.6rem);
+        font-weight: 600;
+        margin: 0.9rem 0 1rem;
+    }
+
+    .visit-copy p {
+        color: var(--color-ink-soft);
+        max-width: 30rem;
+        margin-bottom: 1.7rem;
+    }
+
+    .visit-details {
+        margin: 0;
+        background: var(--color-paper);
+        border: 1.5px solid var(--color-ink);
+        border-radius: var(--radius-card);
+        overflow: hidden;
+    }
+
+    .visit-row {
+        display: grid;
+        grid-template-columns: 110px 1fr;
+        gap: 1rem;
+        padding: 1.1rem 1.4rem;
+        border-bottom: 1.5px solid var(--color-line);
+    }
+
+    .visit-row:last-child {
+        border-bottom: none;
+    }
+
+    .visit-row dt {
+        font-size: 0.72rem;
+        font-weight: 700;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: var(--color-accent-deep);
+        padding-top: 0.2rem;
+    }
+
+    .visit-row dd {
+        margin: 0;
+        font-weight: 500;
+        color: var(--color-ink);
+    }
+
+    @media (max-width: 960px) {
+        .visit-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .bread-grid {
+            grid-template-columns: repeat(2, 1fr);
+        }
+    }
+
+    @media (max-width: 560px) {
+        .hero {
+            min-height: 76vh;
+        }
+
+        .hero-content {
+            padding: 3.5rem 0 2.5rem;
+        }
+
+        .hero-content h1 {
+            font-size: clamp(2.2rem, 9vw, 2.6rem);
+        }
+
+        .hero-actions {
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 1.2rem;
+        }
+
+        .hero-meta {
+            gap: 1.2rem;
+        }
+
+        .bread-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .visit-row {
+            grid-template-columns: 1fr;
+            gap: 0.3rem;
+        }
+    }
+</style>

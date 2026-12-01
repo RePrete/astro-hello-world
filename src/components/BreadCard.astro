@@ -1,0 +1,127 @@
+---
+import BreadIllustration from "./BreadIllustration.astro";
+import { formatPrice } from "../data/breads";
+import type { BreadVariant } from "../data/breads";
+
+interface Props {
+    id: string;
+    name: string;
+    tagline: string;
+    description: string;
+    /** Price in EUR */
+    price: number;
+    variant: BreadVariant;
+    bestseller?: boolean;
+}
+
+const {
+    id,
+    name,
+    tagline,
+    description,
+    price,
+    variant,
+    bestseller = false,
+} = Astro.props;
+---
+
+<article class="bread-card">
+    {bestseller && <span class="badge">Bestseller</span>}
+    <div class="bread-art-wrap">
+        <BreadIllustration variant={variant} />
+    </div>
+    <div class="bread-info">
+        <p class="bread-tagline">{tagline}</p>
+        <h3>{name}</h3>
+        <p class="bread-desc">{description}</p>
+        <div class="bread-foot">
+            <span class="price">{formatPrice(price)}</span>
+            <button
+                type="button"
+                class="btn btn--solid btn--sm"
+                data-add-to-cart={id}
+            >
+                Add to basket
+            </button>
+        </div>
+    </div>
+</article>
+
+<style>
+    .bread-card {
+        position: relative;
+        background: var(--color-paper);
+        border: 1.5px solid var(--color-ink);
+        padding: 1.7rem 1.4rem 1.5rem;
+        display: flex;
+        flex-direction: column;
+        transition:
+            transform 0.25s ease,
+            box-shadow 0.25s ease;
+    }
+
+    .bread-card:hover {
+        transform: translateY(-6px);
+        box-shadow: var(--shadow-card);
+    }
+
+    .badge {
+        position: absolute;
+        top: 1.1rem;
+        right: 1.1rem;
+        z-index: 1;
+        background: var(--color-ink);
+        color: var(--color-paper);
+        font-size: 0.68rem;
+        font-weight: 700;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        padding: 0.35rem 0.75rem;
+        border-radius: var(--radius-pill);
+    }
+
+    .bread-art-wrap {
+        background: linear-gradient(180deg, #efe2d3, #e6d5c2);
+        border-radius: var(--radius-sm);
+        padding: 1rem 0.7rem 0.55rem;
+        margin-bottom: 1.15rem;
+        border: 1px solid var(--color-line);
+    }
+
+    .bread-tagline {
+        font-size: 0.72rem;
+        font-weight: 600;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        color: var(--color-accent-deep);
+        margin-bottom: 0.4rem;
+    }
+
+    .bread-card h3 {
+        font-size: 1.45rem;
+        margin-bottom: 0.5rem;
+    }
+
+    .bread-desc {
+        color: var(--color-ink-soft);
+        font-size: 0.93rem;
+        flex-grow: 1;
+    }
+
+    .bread-foot {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.75rem;
+        margin-top: 1.15rem;
+        padding-top: 1.1rem;
+        border-top: 1.5px dashed var(--color-line);
+    }
+
+    .price {
+        font-family: var(--font-sans);
+        font-weight: 700;
+        font-size: 1.5rem;
+        color: var(--color-ink);
+    }
+</style>
