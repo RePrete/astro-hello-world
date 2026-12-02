@@ -105,22 +105,25 @@ section, JSON-LD and analytics all read from it — edit that one file and rebui
 
 ## Analytics & Search Console
 
-**Google Analytics 4** — measured via the standard `gtag.js` tag, loaded only in
-production (dev stays console-only). The measurement ID lives in
-`src/data/site.ts` (`gaMeasurementId`, currently `G-BWHHGPPJ0Q`). Consent is
-gated with GA4 Consent Mode v2: storage defaults to `denied`, a cookieconsent
-banner appears on first visit, and only an explicit accept flips analytics and
-advertising storage to `granted`. The banner is provided by the MIT-licensed
-`cookieconsent` package (see `Layout.astro`).
+**Umami** — a privacy-first, cookieless analytics platform. No cookies are set,
+no consent banner is needed. The tracker script loads only in production and
+when `umamiWebsiteId` is set in `src/data/site.ts` (it is currently set to the
+site's website ID; leaving it empty disables analytics cleanly in dev and in
+any build where the ID isn't provisioned).
 
-Events forwarded to GA4 (only after consent):
-- `page_view` — automatic, on consent
-- `add_to_cart` — item identifier, quantity and cart snapshot
-- `continue_clicked` — full cart payload (`items` array with id/name/price/quantity, `currency: 'EUR'`, `value`: basket total)
+Events sent to Umami:
+- page view — automatic
+- `add_to_cart` — item identifier and quantity (for the funnel step)
+- `continue_clicked` — with `revenue` (basket total) and `currency: 'EUR'`
 
 All other tracked events (`open_cart`, `change_qty`, `remove_from_cart`) stay
 console/endpoint-only. The POST `ENDPOINT` in `src/lib/analytics.ts` is still
 `null` — setting one forwards all events there.
+
+Umami has no structured per-item basket contents (its event strings cap at
+500 characters and arrays are stringified) — cart value carries the signal.
+The Search Console integration in Umami Cloud is for search query data and is
+not a substitute for Search Console verification.
 
 **Google Search Console** — `robots.txt` references the generated sitemap at
 `https://homebread.nl/sitemap-index.xml`. Search Console verification is a meta
@@ -131,7 +134,7 @@ exists). To go live:
 1. Create the Search Console property for `https://homebread.nl`.
 2. Paste the verification token into `site.ts` and rebuild/redeploy.
 3. Submit `sitemap-index.xml` in Search Console (manual UI step).
-4. Confirm events appear in GA4 Realtime.
+4. Confirm events appear in the Umami dashboard.
 
 Domain, sitemap, canonical, OG and JSON-LD links are all derived from `site` in
 `astro.config.mjs` (`https://homebread.nl`) — change it in one place.

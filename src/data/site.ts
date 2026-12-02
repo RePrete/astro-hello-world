@@ -34,8 +34,8 @@ export const site = {
 	title: 'Golden Crust — Fresh Bread Delivered in Amsterdam',
 	/** Visible in the delivery section and cart note. */
 	checkoutNote: "Checkout is coming soon — this site is in early access. If you\'d like to try before it launches, write us at hello@goldencrust.example.",
-	/** GA4 measurement ID — public, visible in page source. */
-	gaMeasurementId: 'G-BWHHGPPJ0Q',
+	/** Umami website ID — included in the tracking script tag. */
+	umamiWebsiteId: '87b6fb00-6bee-4734-90ff-4857461ff35c',
 	/** Search Console verification token — empty until the Search Console property exists and the token is pasted. */
 	searchConsoleVerification: '',
 };

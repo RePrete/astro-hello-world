@@ -3,8 +3,8 @@
  *
  * Events fire with a cart snapshot so demand can be measured later.
  * Whitelisted events (`continue_clicked`, `add_to_cart`) are forwarded to
- * Google Analytics 4 — only when the GA tag is present and the visitor has
- * granted consent. Unlisted events stay console/endpoint-only.
+ * Umami — only when the Umami tracker is present. Unlisted events stay
+ * console/endpoint-only.
  *
  * To ship events to a custom endpoint: set ENDPOINT (or replace the
  * implementation) — call sites don't need to change.
@@ -27,41 +27,26 @@ export interface TrackOptions {
 
 const FORWARDED_EVENTS = new Set(['continue_clicked', 'add_to_cart']);
 
-function ga4Items(cart: CartSnapshot) {
-	return cart.items.map((i) => ({
-		item_id: i.id,
-		item_name: i.name,
-		price: i.price,
-		quantity: i.qty,
-	}));
-}
-
-function forwardToGA4(event: string, payload: Record<string, unknown>): void {
+function forwardToUmami(event: string, payload: Record<string, unknown>): void {
 	if (!FORWARDED_EVENTS.has(event)) return;
-	const w = window as unknown as Record<string, any>;
-	const gtag = w.gtag;
-	if (typeof gtag !== 'function') return;
-	if (!w.__consentGranted) return;
+	const umami = (window as unknown as Record<string, any>).umami;
+	if (!umami || typeof umami.track !== 'function') return;
 
 	const cart = payload.cart as CartSnapshot | undefined;
 
 	if (event === 'continue_clicked') {
 		if (!cart || cart.count === 0) return; // empty basket: no event
-		gtag('event', 'continue_clicked', {
+		umami.track('continue_clicked', {
+			revenue: cart.total,
 			currency: 'EUR',
-			value: cart.total,
-			items: ga4Items(cart),
 		});
 		return;
 	}
 
 	if (event === 'add_to_cart') {
-		gtag('event', 'add_to_cart', {
-			currency: 'EUR',
-			value: cart?.total ?? 0,
-			items: ga4Items(cart ?? { items: [], count: 0, total: 0 }),
+		umami.track('add_to_cart', {
 			item_id: payload.item,
-			quantity: payload.qty,
+			qty: payload.qty,
 		});
 	}
 }
@@ -80,7 +65,7 @@ export function track(
 	if (opts.console) console.log(`[analytics] ${event}`, body);
 	else if (import.meta.env.DEV) console.debug('[analytics]', body);
 
-	forwardToGA4(event, payload);
+	forwardToUmami(event, payload);
 
 	if (ENDPOINT && typeof fetch !== 'undefined') {
 		fetch(ENDPOINT, {

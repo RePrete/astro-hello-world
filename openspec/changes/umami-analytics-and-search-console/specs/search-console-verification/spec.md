@@ -2,12 +2,12 @@
 
 ## Purpose
 
-Makes the site verifiable in Google Search Console for the `homebread.nl` domain, so search performance and index coverage can be monitored without manual fetching of the source.
+Makes the site verifiable in Google Search Console for the `homebread.nl` domain, so search performance and index coverage can be monitored.
 
 ## ADDED Requirements
 
 ### Requirement: Search Console verification meta tag
-The site SHALL render a `google-site-verification` meta tag in the head, configured through site config. The tag SHALL be present but carry a placeholder-empty token until the Search Console property exists and the token is pasted.
+The site SHALL render a `google-site-verification` meta tag in the head, configured through site config. The tag SHALL be present only when the token is set; an empty token renders no tag.
 
 #### Scenario: Site built with a verification token configured
 - **WHEN** the site config sets a Search Console verification token
