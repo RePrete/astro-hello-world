@@ -4,6 +4,9 @@ import '../styles/base.css';
 import '../styles/cart.css';
 import CartDrawer from '../components/CartDrawer.astro';
 import { site } from '../data/site';
+import 'cookieconsent/build/cookieconsent.min.css';
+
+const isProd = import.meta.env.PROD;
 
 interface Props {
 	title?: string;
@@ -31,7 +34,7 @@ const openingHoursSpec = site.hours.map((h) => ({
 }));
 
 // LocalBusiness-style structured data (schema.org Bakery).
-// Consumes the placeholder facts from src/data/site.ts — keep in sync with the visible page.
+// Consumes the facts from src/data/site.ts — keep in sync with the visible page.
 const organizationSchema = {
 	'@context': 'https://schema.org',
 	'@type': 'Bakery',
@@ -93,10 +96,80 @@ const organizationSchema = {
 			href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap"
 			rel="stylesheet"
 		/>
+		{isProd && (
+			<>
+				<script async src={`https://www.googletagmanager.com/gtag/js?id=${site.gaMeasurementId}`}></script>
+				<script define:vars={{ gaId: site.gaMeasurementId }}>
+					window.dataLayer = window.dataLayer || [];
+					function gtag(){ window.dataLayer.push(arguments); }
+					window.gtag = gtag;
+					gtag('consent', 'default', {
+						analytics_storage: 'denied',
+						ad_storage: 'denied',
+						ad_user_data: 'denied',
+						ad_personalization: 'denied',
+					});
+					gtag('js', new Date());
+					gtag('config', gaId, { anonymize_ip: true, send_page_view: false });
+				</script>
+			</>
+		)}
+		{site.searchConsoleVerification && (
+			<meta name="google-site-verification" content={site.searchConsoleVerification} />
+		)}
 		<script type="application/ld+json" set:html={JSON.stringify(organizationSchema)} />
 	</head>
 	<body>
 		<slot />
 		<CartDrawer />
+		<script>
+			import 'cookieconsent';
+
+			const cc = (window as any).cookieconsent;
+
+			const applyConsent = (granted: boolean) => {
+				(window as any).__consentGranted = granted;
+				const gtag = (window as any).gtag;
+				if (typeof gtag !== 'function') return;
+				gtag('consent', 'update', {
+					analytics_storage: granted ? 'granted' : 'denied',
+					ad_storage: granted ? 'granted' : 'denied',
+					ad_user_data: granted ? 'granted' : 'denied',
+					ad_personalization: granted ? 'granted' : 'denied',
+				});
+				if (granted) {
+					gtag('event', 'page_view', {
+						page_location: window.location.href,
+						page_title: document.title,
+					});
+				}
+			};
+
+			cc?.initialise({
+				type: 'opt-in',
+				position: 'bottom',
+				layout: 'basic',
+				theme: 'block',
+				autoOpen: true,
+				revokable: false,
+				showLink: false,
+				dismissOnScroll: false,
+				dismissOnTimeout: false,
+				dismissOnWindowClick: false,
+				content: {
+					header: 'Cookies',
+					message: 'We use cookies to measure interest and improve the site. Nothing is set until you accept.',
+					allow: 'Allow analytics',
+					deny: 'Decline',
+				},
+				palette: {
+					popup: { background: '#261f1a', text: '#f3ece2', link: '#e8b453' },
+					button: { background: '#e8b453', text: '#261f1a', border: '#e8b453' },
+					highlight: { background: '#e8b453', text: '#261f1a', border: '#e8b453' },
+				},
+				onInitialise: (status: string) => applyConsent(status === 'allow'),
+				onStatusChange: (status: string) => applyConsent(status === 'allow'),
+			}, () => {}, () => {});
+		</script>
 	</body>
 </html>

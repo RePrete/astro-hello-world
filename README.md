@@ -1,6 +1,6 @@
-# Golden Crust — Artisan Bakery (Amsterdam Bread Delivery Demo)
+# Golden Crust — Artisan Bakery (Amsterdam Bread Delivery)
 
-> **Demo site** — see *Demo facts* below. Placeholder data; checkout is coming soon.
+> **Early access** — checkout is coming soon; the site is in early access.
 
 A single landing page for a bakery selling four hand-mixed products (country loaf,
 whole wheat, olive oil focaccia and bakery rolls), built with [Astro](https://astro.build).
@@ -87,20 +87,51 @@ components:
 └── package.json
 ```
 
-## Demo facts (find-and-replace)
+## Site facts
 
-This is a **demo website** testing interest in Amsterdam bread delivery. The
-facts on the page are placeholders, all defined in a single file:
-`src/data/site.ts`.
+All user-facing facts live in a single file: `src/data/site.ts` (name, domain,
+address, geo, hours, email, phone, free-delivery threshold, title/description,
+GA measurement ID and Search Console token). The layout, copy, footer, delivery
+section, JSON-LD and analytics all read from it — edit that one file and rebuild.
 
-| Fact | Placeholder value |
-|------|-------------------|
-| Domain | `https://goldencrust.demo` |
+| Fact | Value |
+|------|-------|
+| Domain | `https://homebread.nl` |
 | Address | 12 Flour Street, Amsterdam |
-| Geo | 52.3676, 4.9041 (placeholder) |
+| Geo | 52.3676, 4.9041 |
 | Hours | Mon–Fri 7:00–18:00 · Sat 8:00–17:00 · Sun 8:00–16:00 |
 | Email | hello@goldencrust.example |
 | Phone | (555) 012-3456 |
 
-To go live, edit `src/data/site.ts` and rebuild — the layout, copy, footer,
-delivery section and JSON-LD all read from it.
+## Analytics & Search Console
+
+**Google Analytics 4** — measured via the standard `gtag.js` tag, loaded only in
+production (dev stays console-only). The measurement ID lives in
+`src/data/site.ts` (`gaMeasurementId`, currently `G-BWHHGPPJ0Q`). Consent is
+gated with GA4 Consent Mode v2: storage defaults to `denied`, a cookieconsent
+banner appears on first visit, and only an explicit accept flips analytics and
+advertising storage to `granted`. The banner is provided by the MIT-licensed
+`cookieconsent` package (see `Layout.astro`).
+
+Events forwarded to GA4 (only after consent):
+- `page_view` — automatic, on consent
+- `add_to_cart` — item identifier, quantity and cart snapshot
+- `continue_clicked` — full cart payload (`items` array with id/name/price/quantity, `currency: 'EUR'`, `value`: basket total)
+
+All other tracked events (`open_cart`, `change_qty`, `remove_from_cart`) stay
+console/endpoint-only. The POST `ENDPOINT` in `src/lib/analytics.ts` is still
+`null` — setting one forwards all events there.
+
+**Google Search Console** — `robots.txt` references the generated sitemap at
+`https://homebread.nl/sitemap-index.xml`. Search Console verification is a meta
+tag in `<head>`, rendered only when `searchConsoleVerification` is set in
+`src/data/site.ts` (it is intentionally empty until the Search Console property
+exists). To go live:
+
+1. Create the Search Console property for `https://homebread.nl`.
+2. Paste the verification token into `site.ts` and rebuild/redeploy.
+3. Submit `sitemap-index.xml` in Search Console (manual UI step).
+4. Confirm events appear in GA4 Realtime.
+
+Domain, sitemap, canonical, OG and JSON-LD links are all derived from `site` in
+`astro.config.mjs` (`https://homebread.nl`) — change it in one place.

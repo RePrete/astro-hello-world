@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://goldencrust.demo/sitemap-index.xml
+Sitemap: https://homebread.nl/sitemap-index.xml

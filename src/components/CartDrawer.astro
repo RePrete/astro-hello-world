@@ -80,7 +80,7 @@ import { site } from "../data/site";
 	function cartSnapshot(): CartSnapshot {
 		const items = readCart();
 		return {
-			items: items.map(({ id, qty }) => ({ id, qty, price: byId[id].price })),
+			items: items.map(({ id, qty }) => ({ id, name: byId[id].name, qty, price: byId[id].price })),
 			count: items.reduce((n, i) => n + i.qty, 0),
 			total: items.reduce((n, i) => n + byId[i.id].price * i.qty, 0),
 		};
@@ -240,7 +240,7 @@ import { site } from "../data/site";
 		checkoutBtn.textContent = 'Coming soon';
 		// Future checkout seam: this is where the payment/checkout flow starts.
 		// For now the full payload is logged so it can be inspected.
-		track('continue_clicked', { cart: cartSnapshot() }, { console: true });
+		track('continue_clicked', { cart: cartSnapshot() });
 	});
 
 	document.addEventListener('keydown', (e) => {
