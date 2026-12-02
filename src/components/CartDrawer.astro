@@ -239,7 +239,6 @@ import { site } from "../data/site";
 		checkoutBtn.disabled = true;
 		checkoutBtn.textContent = 'Coming soon';
 		// Future checkout seam: this is where the payment/checkout flow starts.
-		// For now the full payload is logged so it can be inspected.
 		track('continue_clicked', { cart: cartSnapshot() });
 	});
 

@@ -91,7 +91,7 @@ components:
 
 All user-facing facts live in a single file: `src/data/site.ts` (name, domain,
 address, geo, hours, email, phone, free-delivery threshold, title/description,
-GA measurement ID and Search Console token). The layout, copy, footer, delivery
+Umami website ID and Search Console token). The layout, copy, footer, delivery
 section, JSON-LD and analytics all read from it — edit that one file and rebuild.
 
 | Fact | Value |

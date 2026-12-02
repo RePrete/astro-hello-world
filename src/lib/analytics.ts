@@ -20,11 +20,6 @@ export interface CartSnapshot {
 	total: number;
 }
 
-export interface TrackOptions {
-	/** Log the full payload to the console in all environments (default: dev-only debug). */
-	console?: boolean;
-}
-
 const FORWARDED_EVENTS = new Set(['continue_clicked', 'add_to_cart']);
 
 function forwardToUmami(event: string, payload: Record<string, unknown>): void {
@@ -54,7 +49,6 @@ function forwardToUmami(event: string, payload: Record<string, unknown>): void {
 export function track(
 	event: string,
 	payload: Record<string, unknown> = {},
-	opts: TrackOptions = {},
 ): void {
 	const body: Record<string, unknown> = {
 		event,
@@ -62,8 +56,7 @@ export function track(
 		timestamp: new Date().toISOString(),
 	};
 
-	if (opts.console) console.log(`[analytics] ${event}`, body);
-	else if (import.meta.env.DEV) console.debug('[analytics]', body);
+	if (import.meta.env.DEV) console.debug('[analytics]', body);
 
 	forwardToUmami(event, payload);
 
