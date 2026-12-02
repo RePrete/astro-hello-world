@@ -5,7 +5,8 @@ import Footer from "../components/Footer.astro";
 import BreadCard from "../components/BreadCard.astro";
 import { Image } from "astro:assets";
 import heroImage from "../assets/hero-bakery.jpeg";
-import { breads } from "../data/breads";
+import { breads, parbakedBreads } from "../data/breads";
+import { site, hoursLabel } from "../data/site";
 ---
 
 <Layout>
@@ -29,22 +30,22 @@ import { breads } from "../data/breads";
                 <h1>
                     Fresh bread,
                     <br />
-                    <em>baked&nbsp;slowly</em>,<br />
-                    every morning.
+                    <em>delivered</em> to<br />
+                    Amsterdam.
                 </h1>
                 <p class="hero-lede">
-                    Four hand-mixed loaves, stone-milled flour and a wood-fired
-                    oven — baked fresh while you sleep.
+                    Four hand-mixed loaves, baked fresh every morning —
+                    delivered across Amsterdam, free over €15.
                 </p>
                 <div class="hero-actions">
                     <a class="btn" href="#breads">
                         See our breads <span class="btn-arrow">→</span>
                     </a>
-                    <!-- <a class="link-arrow" href="#visit">
+                    <a class="link-arrow" href="#delivery">
                         Find us <span class="btn-arrow">→</span>
-                    </a> -->
+                    </a>
                 </div>
-                <p class="hero-detail">12 Flour Street · Open today 7:00–18:00</p>
+                <p class="hero-detail">{site.address.streetAddress}, {site.address.addressLocality} · Free delivery in {site.address.addressLocality} over €{site.freeDeliveryThreshold}</p>
             </div>
         </section>
 
@@ -56,27 +57,59 @@ import { breads } from "../data/breads";
                     <p>
                         Mixed by hand the night before, proved overnight, then
                         into the wood oven at 6:00. Four loaves — that's the
-                        whole menu.
+                        whole menu, baked fresh every morning and delivered
+                        across Amsterdam.
                     </p>
                 </div>
                 <div class="bread-grid">
                     {breads.map((bread) => (
-                        <BreadCard {...bread} />
+                        <BreadCard
+                            {...bread}
+                            {...(bread.id === 'sourdough' ? { noteHref: '#parbaked', noteLabel: 'Want a home-finished loaf? See the parbaked option' } : {})}
+                        />
                     ))}
                 </div>
             </div>
         </section>
 
-        <!-- Visit -->
-        <!-- <section id="visit" class="visit">
+        <!-- Parbaked -->
+        <section id="parbaked" class="parbaked" aria-labelledby="parbaked-title">
+            <div class="container parbaked-grid">
+                <div class="parbaked-copy">
+                    <span class="eyebrow">Parbaked</span>
+                    <h2 id="parbaked-title">Finish the bake at home.</h2>
+                    <p class="parbaked-text">
+                        <strong>Parbaking</strong> — the part-baking method — means a loaf is
+                        partially baked, stopped at about 80% of the normal bake time, then rapidly
+                        cooled and frozen. That partial bake kills the yeast and sets the crumb, so
+                        the inside is stable and shelf-safe, but the crust — the part that's hard to
+                        preserve once fully cooked — is left for your oven.
+                    </p>
+                    <p class="parbaked-text">
+                        To finish: bake in a hot oven (200°C top + bottom heat, uncovered) until
+                        golden — roughly 10–15 minutes depending on the loaf. You get a normal,
+                        crusty loaf with no morning effort.
+                    </p>
+                </div>
+                <div class="parbaked-product">
+                    <BreadCard {...parbakedBreads[0]} badge="Parbaked" />
+                </div>
+            </div>
+        </section>
+
+        <!-- Delivery -->
+        <section id="delivery" class="visit" aria-labelledby="delivery-title">
             <div class="container visit-grid">
                 <div class="visit-copy">
-                    <span class="eyebrow">Visit</span>
-                    <h2>Come get your hands floury.</h2>
+                    <span class="eyebrow">Delivery</span>
+                    <h2 id="delivery-title">Free bread delivery across Amsterdam.</h2>
                     <p>
-                        Stop in for a warm loaf, grab a coffee next door, and
-                        watch the baker send the morning's first batch into the
-                        oven.
+                        Every order is wrapped warm and sent out from {site.address.streetAddress},
+                        {site.address.addressLocality}. Delivery across the city is free over
+                        €{site.freeDeliveryThreshold} — no membership, no minimum per delivery.
+                    </p>
+                    <p class="delivery-note">
+                        {site.demoNote}
                     </p>
                     <a class="btn" href="#breads">
                         Browse the breads <span class="btn-arrow">→</span>
@@ -85,22 +118,20 @@ import { breads } from "../data/breads";
                 <dl class="visit-details">
                     <div class="visit-row">
                         <dt>Address</dt>
-                        <dd>12 Flour Street, Old Mill District</dd>
+                        <dd>{site.address.streetAddress}, {site.address.addressLocality}</dd>
                     </div>
                     <div class="visit-row">
                         <dt>Hours</dt>
-                        <dd>
-                            Mon–Fri 7:00–18:00 · Sat 8:00–17:00 · Sun 8:00–16:00
-                        </dd>
+                        <dd>{hoursLabel}</dd>
                     </div>
                     <div class="visit-row">
                         <dt>Contact</dt>
-                        <dd>hello@goldencrust.example · (555) 012-3456</dd>
+                        <dd>{site.email} · {site.phone}</dd>
                     </div>
                 </dl>
             </div>
-        </section> -->
-    </main>
+        </section>
+        </main>
 
     <Footer />
 </Layout>
@@ -243,6 +274,15 @@ import { breads } from "../data/breads";
     .visit-copy p {
         color: var(--color-ink-soft);
         max-width: 30rem;
+        margin-bottom: 1.1rem;
+    }
+
+    .delivery-note {
+        font-size: 0.85rem;
+        font-style: italic;
+        color: var(--color-ink-soft);
+        border-left: 3px solid var(--color-gold-soft);
+        padding-left: 0.75rem;
         margin-bottom: 1.7rem;
     }
 
@@ -281,7 +321,56 @@ import { breads } from "../data/breads";
         color: var(--color-ink);
     }
 
+    .parbaked {
+        background: var(--color-section);
+        border-block: 1.5px solid var(--color-ink);
+        padding: clamp(3.5rem, 7vw, 5rem) 0;
+    }
+
+    .parbaked-grid {
+        display: grid;
+        grid-template-columns: 1.15fr 0.85fr;
+        gap: clamp(2rem, 5vw, 4rem);
+        align-items: center;
+    }
+
+    .parbaked-copy h2 {
+        font-size: clamp(1.9rem, 4vw, 2.6rem);
+        font-weight: 600;
+        margin: 0.9rem 0 1rem;
+    }
+
+    .parbaked-text {
+        color: var(--color-ink-soft);
+        max-width: 30rem;
+        margin-bottom: 0.9rem;
+    }
+
+    .parbaked-text strong {
+        color: var(--color-ink);
+    }
+
+    .parbaked-product .bread-card {
+        max-width: 24rem;
+        margin-inline: auto;
+    }
+
     @media (max-width: 960px) {
+        .parbaked-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .parbaked-copy {
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .parbaked-text {
+            margin-inline: auto;
+        }
+
         .visit-grid {
             grid-template-columns: 1fr;
         }

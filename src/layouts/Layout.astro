@@ -3,16 +3,61 @@ import '../styles/tokens.css';
 import '../styles/base.css';
 import '../styles/cart.css';
 import CartDrawer from '../components/CartDrawer.astro';
+import { site } from '../data/site';
 
 interface Props {
 	title?: string;
 	description?: string;
+	/** Absolute URL of a share image. Defaults to /og-image.jpg on the site URL. */
+	image?: string;
 }
 
 const {
-	title = 'Golden Crust — Artisan Bakery',
-	description = 'Golden Crust is a small artisan bakery. Four hand-mixed breads — sourdough, baguette, whole wheat and seeded rye — baked fresh every morning.',
+	title = site.title,
+	description = site.description,
+	image,
 } = Astro.props;
+
+// Absolute URLs derived from `site` in astro.config.mjs.
+const canonicalUrl = new URL(Astro.url.pathname, Astro.site ?? site.url).href;
+const imageUrl = image ?? new URL('/og-image.jpg', Astro.site ?? site.url).href;
+const siteUrl = new URL('/', Astro.site ?? site.url).href;
+
+const openingHoursSpec = site.hours.map((h) => ({
+	'@type': 'OpeningHoursSpecification',
+	dayOfWeek: h.days.length === 1 ? h.days[0] : h.days,
+	opens: h.opens,
+	closes: h.closes,
+}));
+
+// LocalBusiness-style structured data (schema.org Bakery).
+// Consumes the placeholder facts from src/data/site.ts — keep in sync with the visible page.
+const organizationSchema = {
+	'@context': 'https://schema.org',
+	'@type': 'Bakery',
+	name: site.name,
+	description,
+	url: siteUrl,
+	telephone: site.phone,
+	priceRange: '€€',
+	image: imageUrl,
+	address: {
+		'@type': 'PostalAddress',
+		streetAddress: site.address.streetAddress,
+		addressLocality: site.address.addressLocality,
+		addressCountry: site.address.addressCountry,
+	},
+	geo: {
+		'@type': 'GeoCoordinates',
+		latitude: site.geo.latitude,
+		longitude: site.geo.longitude,
+	},
+	areaServed: {
+		'@type': 'City',
+		name: site.address.addressLocality,
+	},
+	openingHoursSpecification: openingHoursSpec,
+};
 ---
 
 <!doctype html>
@@ -23,14 +68,32 @@ const {
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 		<link rel="icon" href="/favicon.png" />
 		<meta name="generator" content={Astro.generator} />
-		<meta name="description" content={description} />
 		<title>{title}</title>
+		<meta name="description" content={description} />
+		<meta name="robots" content="index, follow" />
+		<meta name="theme-color" content="#efe8e5" />
+		<link rel="canonical" href={canonicalUrl} />
+		<!-- Open Graph -->
+		<meta property="og:site_name" content={site.name} />
+		<meta property="og:title" content={title} />
+		<meta property="og:description" content={description} />
+		<meta property="og:type" content="website" />
+		<meta property="og:url" content={canonicalUrl} />
+		<meta property="og:locale" content="en_US" />
+		<meta property="og:image" content={imageUrl} />
+		<meta property="og:image:alt" content="Golden Crust — freshly baked loaves" />
+		<!-- Twitter -->
+		<meta name="twitter:card" content="summary_large_image" />
+		<meta name="twitter:title" content={title} />
+		<meta name="twitter:description" content={description} />
+		<meta name="twitter:image" content={imageUrl} />
 		<link rel="preconnect" href="https://fonts.googleapis.com" />
 		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 		<link
 			href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap"
 			rel="stylesheet"
 		/>
+		<script type="application/ld+json" set:html={JSON.stringify(organizationSchema)} />
 	</head>
 	<body>
 		<slot />

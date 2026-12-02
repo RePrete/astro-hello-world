@@ -1,4 +1,6 @@
-# Golden Crust — Artisan Bakery
+# Golden Crust — Artisan Bakery (Amsterdam Bread Delivery Demo)
+
+> **Demo site** — see *Demo facts* below. Placeholder data; checkout is coming soon.
 
 A single landing page for a bakery selling four hand-mixed breads (sourdough,
 baguette, whole wheat and seeded rye), built with [Astro](https://astro.build).
@@ -75,3 +77,21 @@ components:
 │       └── index.astro               # the landing page
 └── package.json
 ```
+
+## Demo facts (find-and-replace)
+
+This is a **demo website** testing interest in Amsterdam bread delivery. The
+facts on the page are placeholders, all defined in a single file:
+`src/data/site.ts`.
+
+| Fact | Placeholder value |
+|------|-------------------|
+| Domain | `https://goldencrust.demo` |
+| Address | 12 Flour Street, Amsterdam |
+| Geo | 52.3676, 4.9041 (placeholder) |
+| Hours | Mon–Fri 7:00–18:00 · Sat 8:00–17:00 · Sun 8:00–16:00 |
+| Email | hello@goldencrust.example |
+| Phone | (555) 012-3456 |
+
+To go live, edit `src/data/site.ts` and rebuild — the layout, copy, footer,
+delivery section and JSON-LD all read from it.

@@ -1,4 +1,5 @@
 ---
+import { site } from "../data/site";
 ---
 
 <div class="cart-backdrop" id="cart-backdrop" aria-hidden="true"></div>
@@ -29,7 +30,7 @@
 	<div class="cart-foot" id="cart-foot" hidden>
 		<div class="cart-progress">
 			<p class="cart-progress-msg" id="cart-progress-msg"></p>
-			<div class="progress-track" role="progressbar" aria-label="Progress to free delivery" aria-valuemin="0" aria-valuemax="15" aria-valuenow="0" id="cart-progress-bar">
+			<div class="progress-track" role="progressbar" aria-label="Progress to free Amsterdam delivery" aria-valuemin="0" aria-valuemax="15" aria-valuenow="0" id="cart-progress-bar">
 				<div class="progress-fill" id="cart-progress-fill"></div>
 			</div>
 		</div>
@@ -37,15 +38,19 @@
 			<span>Subtotal</span>
 			<strong id="cart-subtotal">€0.00</strong>
 		</div>
-		<button type="button" class="btn btn--solid cart-checkout" id="cart-checkout">Checkout</button>
-		<p class="cart-note" id="cart-note" hidden>Thanks — checkout isn't wired up in this demo yet.</p>
+		<button type="button" class="btn btn--solid cart-checkout" id="cart-checkout" aria-label="Continue to checkout">Continue</button>
+		<p class="cart-note" id="cart-note" hidden>
+			Checkout is coming soon. We're testing how many loaves we can actually sell —
+			if this is something you'd buy, write us at {site.email}.
+		</p>
 	</div>
 </aside>
 
 <div class="cart-toast" id="cart-toast" role="status" aria-live="polite"></div>
 
 <script>
-	import { breads, formatPrice } from '../data/breads';
+	import { allBreads, formatPrice } from '../data/breads';
+	import { track, type CartSnapshot } from '../lib/analytics';
 
 	const CART_KEY = 'golden-crust:cart';
 	const FREE_DELIVERY = 15;
@@ -68,9 +73,18 @@
 	const toastEl = document.getElementById('cart-toast') as HTMLElement;
 	const browseBtn = document.getElementById('cart-browse') as HTMLAnchorElement;
 
-	const byId = Object.fromEntries(breads.map((b) => [b.id, b]));
+	const byId = Object.fromEntries(allBreads.map((b) => [b.id, b]));
 	let lastFocus: Element | null = null;
 	let toastTimer: number | undefined;
+
+	function cartSnapshot(): CartSnapshot {
+		const items = readCart();
+		return {
+			items: items.map(({ id, qty }) => ({ id, qty, price: byId[id].price })),
+			count: items.reduce((n, i) => n + i.qty, 0),
+			total: items.reduce((n, i) => n + byId[i.id].price * i.qty, 0),
+		};
+	}
 
 	function readCart(): Array<{ id: string; qty: number }> {
 		try {
@@ -137,11 +151,11 @@
 		subtotalEl.textContent = formatPrice(subtotal);
 		const remaining = FREE_DELIVERY - subtotal;
 		if (remaining > 0) {
-			progressMsgEl.textContent = `Add ${formatPrice(remaining)} more for free delivery`;
+			progressMsgEl.textContent = `Add ${formatPrice(remaining)} more for free delivery within Amsterdam`;
 			progressFillEl.style.width = `${Math.min(100, (subtotal / FREE_DELIVERY) * 100)}%`;
 			progressBarEl.setAttribute('aria-valuenow', String(Math.round(subtotal)));
 		} else {
-			progressMsgEl.textContent = 'Free delivery unlocked';
+			progressMsgEl.textContent = 'Free Amsterdam delivery unlocked';
 			progressFillEl.style.width = '100%';
 			progressBarEl.setAttribute('aria-valuenow', '15');
 		}
@@ -154,6 +168,11 @@
 		else items.push({ id, qty: 1 });
 		writeCart(items);
 		render();
+		track('add_to_cart', {
+			item: id,
+			qty: items.find((i) => i.id === id)?.qty ?? 1,
+			cart: cartSnapshot(),
+		});
 		const b = byId[id];
 		if (b) showToast(`${b.name} added to basket`);
 	}
@@ -165,11 +184,13 @@
 		found.qty += delta;
 		writeCart(found.qty > 0 ? items : items.filter((i) => i.id !== id));
 		render();
+		track('change_qty', { item: id, delta, cart: cartSnapshot() });
 	}
 
 	function removeItem(id: string) {
 		writeCart(readCart().filter((i) => i.id !== id));
 		render();
+		track('remove_from_cart', { item: id, cart: cartSnapshot() });
 	}
 
 	function showToast(message: string) {
@@ -186,6 +207,7 @@
 		backdrop.classList.add('show');
 		document.body.classList.add('no-scroll');
 		closeBtn.focus();
+		track('open_cart', { cart: cartSnapshot() });
 	}
 
 	function closeCart() {
@@ -220,6 +242,11 @@
 	browseBtn?.addEventListener('click', closeCart);
 	checkoutBtn?.addEventListener('click', () => {
 		noteEl.hidden = false;
+		checkoutBtn.disabled = true;
+		checkoutBtn.textContent = 'Coming soon';
+		// Future checkout seam: this is where the payment/checkout flow starts.
+		// For now the full payload is logged so it can be inspected.
+		track('continue_clicked', { cart: cartSnapshot() }, { console: true });
 	});
 
 	document.addEventListener('keydown', (e) => {
