@@ -89,14 +89,15 @@ components:
 
 ## Site facts
 
-All user-facing facts live in a single file: `src/data/site.ts` (name, domain,
+All user-facing facts live in a single file: `src/data/site.ts` (name, url,
 address, geo, hours, email, phone, free-delivery threshold, title/description,
 Umami website ID and Search Console token). The layout, copy, footer, delivery
 section, JSON-LD and analytics all read from it — edit that one file and rebuild.
+The canonical domain itself is set once in `astro.config.mjs` (used for the
+sitemap, canonical and OG links).
 
 | Fact | Value |
 |------|-------|
-| Domain | `https://homebread.nl` |
 | Address | 12 Flour Street, Amsterdam |
 | Geo | 52.3676, 4.9041 |
 | Hours | Mon–Fri 7:00–18:00 · Sat 8:00–17:00 · Sun 8:00–16:00 |

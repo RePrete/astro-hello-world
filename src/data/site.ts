@@ -7,7 +7,6 @@
 
 export const site = {
 	name: 'Golden Crust',
-	domain: 'https://homebread.nl',
 	url: 'https://homebread.nl',
 	address: {
 		streetAddress: '12 Flour Street',
