@@ -49,7 +49,7 @@ import { site } from "../data/site";
 <div class="cart-toast" id="cart-toast" role="status" aria-live="polite"></div>
 
 <script>
-	import { allBreads, formatPrice } from '../data/breads';
+	import { allProducts, formatPrice } from '../data/products';
 	import { track, type CartSnapshot } from '../lib/analytics';
 
 	const CART_KEY = 'golden-crust:cart';
@@ -73,7 +73,7 @@ import { site } from "../data/site";
 	const toastEl = document.getElementById('cart-toast') as HTMLElement;
 	const browseBtn = document.getElementById('cart-browse') as HTMLAnchorElement;
 
-	const byId = Object.fromEntries(allBreads.map((b) => [b.id, b]));
+	const byId: Record<string, { id: string; name: string; price: number }> = Object.fromEntries(allProducts.map((b) => [b.id, b]));
 	let lastFocus: Element | null = null;
 	let toastTimer: number | undefined;
 
@@ -102,11 +102,6 @@ import { site } from "../data/site";
 		localStorage.setItem(CART_KEY, JSON.stringify(items));
 	}
 
-	const loafIcon = (color: string) => `
-		<svg viewBox="0 0 48 32" width="44" height="30" aria-hidden="true">
-			<rect x="3" y="9" width="42" height="19" rx="9.5" fill="${color}"/>
-			<path d="M13 13l4.5 6M23 12l4.5 6M33 13l4.5 6" stroke="#4b392e" stroke-width="2.4" stroke-linecap="round"/>
-		</svg>`;
 
 	function render() {
 		const items = readCart();
@@ -130,7 +125,6 @@ import { site } from "../data/site";
 				const line = b.price * qty;
 				return `
 					<li class="cart-item">
-						<div class="cart-item-art" aria-hidden="true">${loafIcon(b.art)}</div>
 						<div class="cart-item-info">
 							<p class="cart-item-name">${b.name}</p>
 							<p class="cart-item-price">${formatPrice(b.price)} each</p>

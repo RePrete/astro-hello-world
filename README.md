@@ -2,8 +2,8 @@
 
 > **Demo site** — see *Demo facts* below. Placeholder data; checkout is coming soon.
 
-A single landing page for a bakery selling four hand-mixed breads (sourdough,
-baguette, whole wheat and seeded rye), built with [Astro](https://astro.build).
+A single landing page for a bakery selling four hand-mixed products (country loaf,
+whole wheat, olive oil focaccia and bakery rolls), built with [Astro](https://astro.build).
 Includes a working basket (localStorage cart) with quantity controls and free-delivery progress.
 
 ## Commands
@@ -39,9 +39,14 @@ components:
 
 ## The menu & cart
 
-- **`src/data/breads.ts`** — the single source of truth for the breads: id,
-  name, tagline, description, price (EUR), SVG variant and cart swatch color.
-  Change the menu here and both the cards and the cart stay in sync.
+- **`src/data/products.json`** — the single source of truth for the products:
+  id, name, description, image key (file stem in `src/assets/`), price (EUR),
+  and the parbaked flag + parbaked price. Only the country loaf and whole wheat
+  are parbakable; the focaccia and rolls stay fresh-only.
+- **`src/data/products.ts`** — resolves the JSON against `src/assets/` (typed
+  `ImageMetadata` per product, validated at build time) and derives the
+  parbaked variants.
+- Change the menu here and both the cards and the cart stay in sync.
   Prices are formatted in EUR via `formatPrice()`.
 - **Basket** — `src/components/CartDrawer.astro` renders a slide-in drawer
   (`#cart-drawer`) wired to the "Add to basket" buttons and the header cart
@@ -58,16 +63,20 @@ components:
 │   └── favicon.png
 ├── src
 │   ├── assets/
-│   │   └── hero-bakery.jpeg          # hero photo (astro:assets)
+│   │   ├── hero-bakery.jpeg          # hero photo (astro:assets)
+│   │   ├── bread.jpeg                # country loaf
+│   │   ├── whole_wheat_bread.png     # whole wheat
+│   │   ├── focaccia.png              # olive oil focaccia
+│   │   └── sandwitch.jpeg            # bakery rolls
 │   ├── data/
-│   │   └── breads.ts                 # menu data (EUR prices)
+│   │   ├── products.json             # menu data (EUR prices)
+│   │   └── products.ts               # loader: JSON -> typed, validated, image-resolved
 │   ├── styles/
 │   │   ├── tokens.css                # design tokens (single source of truth)
 │   │   ├── base.css                  # reset + shared classes
 │   │   └── cart.css                  # basket drawer styles
 │   ├── components/
-│   │   ├── BreadCard.astro           # bread menu card (Add to basket)
-│   │   ├── BreadIllustration.astro   # SVG art for each loaf
+│   │   ├── BreadCard.astro           # product card (Add to basket)
 │   │   ├── CartDrawer.astro          # slide-in basket (JS, localStorage)
 │   │   ├── Footer.astro
 │   │   └── Header.astro              # sticky nav + cart button

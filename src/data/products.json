@@ -1,0 +1,36 @@
+[
+  {
+    "id": "country-loaf",
+    "name": "Country Loaf",
+    "description": "Forty-eight hours in the fridge before the oven — thick, crackling crust, soft open crumb.",
+    "image": "bread",
+    "price": 7.5,
+    "parbaked": true,
+    "parbakedPrice": 6.5
+  },
+  {
+    "id": "whole-wheat",
+    "name": "Whole Wheat",
+    "description": "Whole grain milled dark, a little nutty. Keeps for days — the weekday loaf.",
+    "image": "whole_wheat_bread",
+    "price": 5.75,
+    "parbaked": true,
+    "parbakedPrice": 5.25
+  },
+  {
+    "id": "olive-oil-focaccia",
+    "name": "Olive Oil Focaccia",
+    "description": "Thick-dimpled and golden, dimpled with olive oil and sea salt. Pantry bread, not dinner bread.",
+    "image": "focaccia",
+    "price": 6.5,
+    "parbaked": false
+  },
+  {
+    "id": "bakery-rolls",
+    "name": "Bakery Rolls",
+    "description": "Soft golden rounds with a glossy crust — good with soup, better with butter.",
+    "image": "sandwitch",
+    "price": 4.5,
+    "parbaked": false
+  }
+]

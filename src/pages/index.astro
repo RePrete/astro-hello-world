@@ -5,7 +5,7 @@ import Footer from "../components/Footer.astro";
 import BreadCard from "../components/BreadCard.astro";
 import { Image } from "astro:assets";
 import heroImage from "../assets/hero-bakery.jpeg";
-import { breads, parbakedBreads } from "../data/breads";
+import { products as freshProducts, parbakedProducts } from "../data/products";
 import { site, hoursLabel } from "../data/site";
 ---
 
@@ -34,7 +34,7 @@ import { site, hoursLabel } from "../data/site";
                     Amsterdam.
                 </h1>
                 <p class="hero-lede">
-                    Four hand-mixed loaves, baked fresh every morning —
+                    Four hand-mixed products, baked fresh every morning —
                     delivered across Amsterdam, free over €15.
                 </p>
                 <div class="hero-actions">
@@ -56,16 +56,16 @@ import { site, hoursLabel } from "../data/site";
                     <h2>Baked this morning</h2>
                     <p>
                         Mixed by hand the night before, proved overnight, then
-                        into the wood oven at 6:00. Four loaves — that's the
+                        into the wood oven at 6:00. Four products — that's the
                         whole menu, baked fresh every morning and delivered
                         across Amsterdam.
                     </p>
                 </div>
                 <div class="bread-grid">
-                    {breads.map((bread) => (
+                    {freshProducts.map((product) => (
                         <BreadCard
-                            {...bread}
-                            {...(bread.id === 'sourdough' ? { noteHref: '#parbaked', noteLabel: 'Want a home-finished loaf? See the parbaked option' } : {})}
+                            {...product}
+                            {...(product.parbaked ? { noteHref: '#parbaked', noteLabel: 'Check our parbaked options' } : {})}
                         />
                     ))}
                 </div>
@@ -92,7 +92,9 @@ import { site, hoursLabel } from "../data/site";
                     </p>
                 </div>
                 <div class="parbaked-product">
-                    <BreadCard {...parbakedBreads[0]} badge="Parbaked" />
+                    {parbakedProducts.map((product) => (
+                        <BreadCard {...product} badge="Parbaked" />
+                    ))}
                 </div>
             </div>
         </section>
@@ -248,7 +250,7 @@ import { site, hoursLabel } from "../data/site";
 
     .bread-grid {
         display: grid;
-        grid-template-columns: repeat(3, 1fr);
+        grid-template-columns: repeat(2, 1fr);
         gap: 1.5rem;
     }
 
@@ -350,8 +352,12 @@ import { site, hoursLabel } from "../data/site";
         color: var(--color-ink);
     }
 
-    .parbaked-product .bread-card {
-        max-width: 24rem;
+    .parbaked-product {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1.25rem;
+        max-width: 34rem;
+        width: 100%;
         margin-inline: auto;
     }
 
@@ -375,9 +381,6 @@ import { site, hoursLabel } from "../data/site";
             grid-template-columns: 1fr;
         }
 
-        .bread-grid {
-            grid-template-columns: repeat(2, 1fr);
-        }
     }
 
     @media (max-width: 560px) {
@@ -406,6 +409,10 @@ import { site, hoursLabel } from "../data/site";
         .visit-row {
             grid-template-columns: 1fr;
             gap: 0.3rem;
+        }
+
+        .parbaked-product {
+            grid-template-columns: 1fr;
         }
     }
 </style>
