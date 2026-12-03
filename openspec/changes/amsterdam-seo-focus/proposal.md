@@ -2,7 +2,7 @@
 
 ## Why
 
-Golden Crust currently reads as a generic artisan bakery: the H1, hero lede and
+HomeBread currently reads as a generic artisan bakery: the H1, hero lede and
 section copy never mention Amsterdam, the structured data lacks local/delivery
 signals, and there is no sitemap, canonical URL or share image. This demo
 exists to test interest in Amsterdam bread delivery, so the site must read as

@@ -1,8 +1,8 @@
 /**
  * Product catalog — the single source of truth for the menu.
  *
- * Data lives in `products.json` (id, name, description, image key, price,
- * parbaked flag + parbakedPrice). This module resolves image keys to
+ * Data lives in `products.json` (id, name, description, weight, image key,
+ * price, parbaked flag + parbakedPrice). This module resolves image keys to
  * Astro-ready image metadata, validates the catalog at build time, and
  * derives the parbaked variants shown in the #parbaked section.
  *
@@ -17,6 +17,8 @@ interface ProductDefinition {
 	id: string;
 	name: string;
 	description: string;
+	/** Approx. portion size, shown on the card, e.g. "≈ 800 g" */
+	weight: string;
 	/** Key for an image in src/assets (file stem, without extension) */
 	image: string;
 	price: number;
@@ -29,6 +31,8 @@ export interface Product {
 	id: string;
 	name: string;
 	description: string;
+	/** Approx. portion size, e.g. "≈ 800 g" */
+	weight: string;
 	image: ImageMetadata;
 	/** Price in EUR */
 	price: number;
@@ -71,6 +75,9 @@ const _freshProducts: Product[] = (productsJson as ProductDefinition[]).map((ent
 	if (typeof entry.description !== 'string' || entry.description.trim() === '') {
 		failures.push(`${label}: "description" must be a non-empty string`);
 	}
+	if (typeof entry.weight !== 'string' || entry.weight.trim() === '') {
+		failures.push(`${label}: "weight" must be a non-empty string`);
+	}
 	const image = typeof entry.image === 'string' ? imageByKey.get(entry.image) : undefined;
 	if (!image) {
 		failures.push(`${label}: image key "${entry.image}" not found in src/assets (available: ${[...imageByKey.keys()].join(', ')})`);
@@ -93,6 +100,7 @@ const _freshProducts: Product[] = (productsJson as ProductDefinition[]).map((ent
 		id: entry.id,
 		name: entry.name,
 		description: entry.description,
+		weight: entry.weight,
 		image: image as ImageMetadata,
 		price: entry.price,
 		parbaked: entry.parbaked === true,

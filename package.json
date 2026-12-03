@@ -1,9 +1,9 @@
 {
-  "name": "golden-crust-bakery",
+  "name": "homebread",
   "type": "module",
   "version": "1.0.0",
   "private": true,
-  "description": "Golden Crust — artisan bakery landing page built with Astro",
+  "description": "HomeBread — artisan bakery landing page built with Astro",
   "engines": {
     "node": ">=22.23.4"
   },

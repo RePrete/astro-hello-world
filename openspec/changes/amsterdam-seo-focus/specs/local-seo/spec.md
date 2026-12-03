@@ -2,7 +2,7 @@
 
 ## Purpose
 
-The single-page site presents Golden Crust as an Amsterdam-focused bread
+The single-page site presents HomeBread as an Amsterdam-focused bread
 delivery business and carries the local, social and technical SEO signals
 search engines and link-previewers rely on, with placeholder demo data clearly
 marked and find-and-replaceable.

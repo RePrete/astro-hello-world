@@ -1,9 +1,9 @@
-# Golden Crust — Artisan Bakery (Amsterdam Bread Delivery)
+# HomeBread — Artisan Bakery (Amsterdam Bread Delivery)
 
 > **Early access** — checkout is coming soon; the site is in early access.
 
 A single landing page for a bakery selling four hand-mixed products (country loaf,
-whole wheat, olive oil focaccia and bakery rolls), built with [Astro](https://astro.build).
+whole wheat, olive oil focaccia and bakery sandwiches), built with [Astro](https://astro.build).
 Includes a working basket (localStorage cart) with quantity controls and free-delivery progress.
 
 ## Commands
@@ -42,7 +42,7 @@ components:
 - **`src/data/products.json`** — the single source of truth for the products:
   id, name, description, image key (file stem in `src/assets/`), price (EUR),
   and the parbaked flag + parbaked price. Only the country loaf and whole wheat
-  are parbakable; the focaccia and rolls stay fresh-only.
+  are parbakable; the focaccia and sandwiches stay fresh-only.
 - **`src/data/products.ts`** — resolves the JSON against `src/assets/` (typed
   `ImageMetadata` per product, validated at build time) and derives the
   parbaked variants.
@@ -50,7 +50,7 @@ components:
   Prices are formatted in EUR via `formatPrice()`.
 - **Basket** — `src/components/CartDrawer.astro` renders a slide-in drawer
   (`#cart-drawer`) wired to the "Add to basket" buttons and the header cart
-  button. It persists to `localStorage` (key `golden-crust:cart`), supports
+  button. It persists to `localStorage` (key `homebread:cart`), supports
   add / increase / decrease / remove, shows a subtotal and a free-delivery
   progress bar (€15 threshold). Checkout is intentionally not wired up.
 
@@ -66,8 +66,8 @@ components:
 │   │   ├── hero-bakery.jpeg          # hero photo (astro:assets)
 │   │   ├── bread.jpeg                # country loaf
 │   │   ├── whole_wheat_bread.png     # whole wheat
-│   │   ├── focaccia.png              # olive oil focaccia
-│   │   └── sandwitch.jpeg            # bakery rolls
+│   │   ├── focaccia.jpeg             # olive oil focaccia
+│   │   └── sandwitch.jpeg            # bakery sandwiches
 │   ├── data/
 │   │   ├── products.json             # menu data (EUR prices)
 │   │   └── products.ts               # loader: JSON -> typed, validated, image-resolved
@@ -90,19 +90,17 @@ components:
 ## Site facts
 
 All user-facing facts live in a single file: `src/data/site.ts` (name, url,
-address, geo, hours, email, phone, free-delivery threshold, title/description,
-Umami website ID and Search Console token). The layout, copy, footer, delivery
-section, JSON-LD and analytics all read from it — edit that one file and rebuild.
+locality, delivery frequency, email, free-delivery threshold, title/description,
+Umami website ID and Search Console token). The layout,
+copy, footer, delivery section, JSON-LD and analytics all read from it — edit
+that one file and rebuild.
 The canonical domain itself is set once in `astro.config.mjs` (used for the
 sitemap, canonical and OG links).
 
 | Fact | Value |
 |------|-------|
-| Address | 12 Flour Street, Amsterdam |
-| Geo | 52.3676, 4.9041 |
-| Hours | Mon–Fri 7:00–18:00 · Sat 8:00–17:00 · Sun 8:00–16:00 |
-| Email | hello@goldencrust.example |
-| Phone | (555) 012-3456 |
+| Delivery | From and to Amsterdam · every other day · free over €15 |
+| Email | contact@homebread.nl |
 
 ## Analytics & Search Console
 

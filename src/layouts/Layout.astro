@@ -25,40 +25,20 @@ const canonicalUrl = new URL(Astro.url.pathname, Astro.site ?? site.url).href;
 const imageUrl = image ?? new URL('/og-image.jpg', Astro.site ?? site.url).href;
 const siteUrl = new URL('/', Astro.site ?? site.url).href;
 
-const openingHoursSpec = site.hours.map((h) => ({
-	'@type': 'OpeningHoursSpecification',
-	dayOfWeek: h.days.length === 1 ? h.days[0] : h.days,
-	opens: h.opens,
-	closes: h.closes,
-}));
-
 // LocalBusiness-style structured data (schema.org Bakery).
-// Consumes the facts from src/data/site.ts — keep in sync with the visible page.
+// Consumes the facts from src/data/site.ts.
 const organizationSchema = {
 	'@context': 'https://schema.org',
 	'@type': 'Bakery',
 	name: site.name,
 	description,
 	url: siteUrl,
-	telephone: site.phone,
 	priceRange: '€€',
 	image: imageUrl,
-	address: {
-		'@type': 'PostalAddress',
-		streetAddress: site.address.streetAddress,
-		addressLocality: site.address.addressLocality,
-		addressCountry: site.address.addressCountry,
-	},
-	geo: {
-		'@type': 'GeoCoordinates',
-		latitude: site.geo.latitude,
-		longitude: site.geo.longitude,
-	},
 	areaServed: {
 		'@type': 'City',
-		name: site.address.addressLocality,
+		name: site.locality,
 	},
-	openingHoursSpecification: openingHoursSpec,
 };
 ---
 
@@ -83,7 +63,7 @@ const organizationSchema = {
 		<meta property="og:url" content={canonicalUrl} />
 		<meta property="og:locale" content="en_US" />
 		<meta property="og:image" content={imageUrl} />
-		<meta property="og:image:alt" content="Golden Crust — freshly baked loaves" />
+		<meta property="og:image:alt" content="HomeBread — freshly baked loaves" />
 		<!-- Twitter -->
 		<meta name="twitter:card" content="summary_large_image" />
 		<meta name="twitter:title" content={title} />

@@ -7,6 +7,8 @@ interface Props {
     id: string;
     name: string;
     description: string;
+    /** Approx. portion size, e.g. "≈ 800 g" */
+    weight: string;
     /** Price in EUR */
     price: number;
     /** Resolve-time image metadata for the product photo */
@@ -18,7 +20,7 @@ interface Props {
     noteLabel?: string;
 }
 
-const { id, name, description, price, image, badge, noteHref, noteLabel } = Astro.props;
+const { id, name, description, weight, price, image, badge, noteHref, noteLabel } = Astro.props;
 ---
 
 <article class="bread-card">
@@ -37,6 +39,7 @@ const { id, name, description, price, image, badge, noteHref, noteLabel } = Astr
             <h3>{name}</h3>
             <span class="price">{formatPrice(price)}</span>
         </div>
+        {weight && <p class="bread-weight">{weight}</p>}
         <p class="bread-desc">{description}</p>
         <button type="button" class="btn-add" data-add-to-cart={id}>
             Add
@@ -114,6 +117,15 @@ const { id, name, description, price, image, badge, noteHref, noteLabel } = Astr
         color: var(--color-ink);
         font-variant-numeric: tabular-nums;
         white-space: nowrap;
+    }
+
+    .bread-weight {
+        font-size: 0.78rem;
+        font-weight: 600;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--color-accent-deep);
+        margin: 0 0 0.45rem;
     }
 
     .bread-desc {
