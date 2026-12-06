@@ -1,0 +1,119 @@
+---
+import { site } from '../data/site';
+---
+
+<!--
+  Cookie consent banner.
+
+  Google Analytics only loads after the visitor accepts (see the inline
+  loader in Layout.astro, which reads the same localStorage key).
+  Key: 'hb-cookie-consent' — 'granted' | 'denied'.
+-->
+<aside
+	id="cookie-banner"
+	class="cookie-banner"
+	aria-label="Cookie consent"
+	hidden
+>
+	<div class="cookie-banner__inner">
+		<p class="cookie-banner__text">
+			We use Google Analytics to understand how visitors use our site.
+			These cookies are only set with your permission.
+		</p>
+		<div class="cookie-banner__actions">
+			<button type="button" class="btn btn--solid btn--sm" id="cookie-accept">
+				Accept
+			</button>
+			<button type="button" class="btn btn--sm" id="cookie-decline">
+				Decline
+			</button>
+		</div>
+	</div>
+</aside>
+
+<style>
+	.cookie-banner {
+		position: fixed;
+		inset-inline: 0;
+		bottom: 0;
+		z-index: 60;
+		/* Side margins so the card doesn't touch the viewport edges on mobile */
+		padding: 1rem clamp(1.25rem, 6vw, 2rem)
+			calc(1rem + env(safe-area-inset-bottom, 0px));
+	}
+
+	.cookie-banner__inner {
+		width: min(var(--container-max), 100%);
+		margin-inline: auto;
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 1.25rem;
+		flex-wrap: wrap;
+
+		background: var(--color-paper);
+		border: 1.5px solid var(--color-ink);
+		border-radius: var(--radius-card);
+		box-shadow: 0 12px 32px rgba(30, 20, 12, 0.18);
+		padding: 1rem 1.25rem;
+	}
+
+	.cookie-banner__text {
+		margin: 0;
+		flex: 1 1 320px;
+		font-family: var(--font-sans);
+		font-size: var(--text-sm);
+		line-height: 1.5;
+		color: var(--color-text);
+	}
+
+	.cookie-banner__actions {
+		display: flex;
+		gap: 0.75rem;
+		flex-shrink: 0;
+	}
+</style>
+
+<script is:inline define:vars={{ gaId: site.googleAnalyticsId }}>
+	(function () {
+		var KEY = 'hb-cookie-consent';
+		var banner = document.getElementById('cookie-banner');
+		if (!banner) return;
+
+		var consent = null;
+		try { consent = localStorage.getItem(KEY); } catch (e) {}
+
+		// Show the banner only until a choice is made.
+		if (consent !== 'granted' && consent !== 'denied') {
+			banner.hidden = false;
+		}
+
+		document.getElementById('cookie-accept').addEventListener('click', function () {
+			try { localStorage.setItem(KEY, 'granted'); } catch (e) {}
+			banner.hidden = true;
+			loadAnalytics();
+		});
+
+		document.getElementById('cookie-decline').addEventListener('click', function () {
+			try { localStorage.setItem(KEY, 'denied'); } catch (e) {}
+			banner.hidden = true;
+		});
+
+		// Injects the GA4 script and sends the initial page_view.
+		window.hbLoadGA = function () {
+			if (window.gtag) return;
+			var s = document.createElement('script');
+			s.async = true;
+			s.src = 'https://www.googletagmanager.com/gtag/js?id=' + gaId;
+			document.head.appendChild(s);
+			window.dataLayer = window.dataLayer || [];
+			window.gtag = function () { window.dataLayer.push(arguments); };
+			window.gtag('js', new Date());
+			window.gtag('config', gaId, { page_path: window.location.pathname });
+		};
+
+		function loadAnalytics() {
+			window.hbLoadGA();
+		}
+	})();
+</script>

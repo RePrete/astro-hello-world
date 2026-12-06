@@ -3,6 +3,7 @@ import '../styles/tokens.css';
 import '../styles/base.css';
 import '../styles/cart.css';
 import CartDrawer from '../components/CartDrawer.astro';
+import ConsentBanner from '../components/ConsentBanner.astro';
 import { site } from '../data/site';
 
 const isProd = import.meta.env.PROD;
@@ -85,10 +86,30 @@ const organizationSchema = {
 		{site.searchConsoleVerification && (
 			<meta name="google-site-verification" content={site.searchConsoleVerification} />
 		)}
+		{isProd && site.googleAnalyticsId && (
+			<script is:inline define:vars={{ gaId: site.googleAnalyticsId }}>
+				// Load GA4 on pages after consent was already granted.
+				// The banner (end of <body>) handles the first visit and calls the same loader.
+				(function () {
+					var granted = false;
+					try { granted = localStorage.getItem('hb-cookie-consent') === 'granted'; } catch (e) {}
+					if (!granted) return;
+					var s = document.createElement('script');
+					s.async = true;
+					s.src = 'https://www.googletagmanager.com/gtag/js?id=' + gaId;
+					document.head.appendChild(s);
+					window.dataLayer = window.dataLayer || [];
+					window.gtag = function () { window.dataLayer.push(arguments); };
+					window.gtag('js', new Date());
+					window.gtag('config', gaId, { page_path: window.location.pathname });
+				})();
+			</script>
+		)}
 		<script type="application/ld+json" set:html={JSON.stringify(organizationSchema)} />
 	</head>
 	<body>
 		<slot />
 		<CartDrawer />
+		<ConsentBanner />
 	</body>
 </html>
